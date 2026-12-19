@@ -100,6 +100,7 @@
 #hskapp .pg{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 #hskapp .fc{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:26px 14px;text-align:center;cursor:pointer;min-height:180px}
 #hskapp .fc .zh{font-size:64px;color:var(--green)}
+#hskapp .fc *{pointer-events:none}
 #hskapp .hero{background:linear-gradient(180deg,#fdf3dc,#fbe9c4);border:2px solid #dfb27a;border-radius:22px;padding:18px 18px 14px;margin-bottom:14px;box-shadow:0 6px 0 #ecd9bb;position:relative;overflow:hidden}
 #hskapp .hero:after{content:'汉字';position:absolute;right:14px;top:8px;font-size:46px;color:rgba(201,138,20,.18);font-family:'Noto Sans SC',sans-serif;font-weight:700}
 #hskapp .ribbon{display:inline-block;background:linear-gradient(90deg,#c98a2a,#a8691f 70%,transparent);color:#3b5f22;font-weight:600;font-size:13px;padding:2px 40px 2px 12px;border-radius:4px;color:#fff}
@@ -225,7 +226,7 @@ function loadLevel(cb){
 
 // ---------- เมนู ----------
 var TABS=[['home','หน้าแรก'],['list','คำศัพท์ทั้งหมด'],['quiz','แบบทดสอบ'],['flash','แฟลชการ์ด'],['typing','พิมพ์คำศัพท์'],['wrong','ทบทวนคำผิด'],['saved','คำที่บันทึก'],['review','ทวนตามรอบ'],['games','เกม'],['articles','บทความ'],['settings','สำรองข้อมูล']];
-function nav(){ $('hsk-nav').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>'}).join('') }
+function nav(){ $('hsk-nav').innerHTML=tab==='home'?'':'<button data-t="home" class="on">← หน้าแรก</button>' }
 $('hsk-nav').onclick=function(e){ var t=e.target.dataset.t; if(t){ tab=t; render() } };
 $('hsk-level').innerHTML=LEVELS.map(function(l){return '<option value="'+l+'"'+(l===level?' selected':'')+'>HSK '+(l===7?'7–9':l)+(READY[l]?'':' (เร็วๆ นี้)')+'</option>'}).join('');
 $('hsk-level').onchange=function(){ level=+this.value; TY.list=null; QZ.list=null; FL.list=null; page=0; LS.setItem('hsk_level',level); loadLevel(render) };
@@ -243,7 +244,7 @@ function home(v){
    '<div class="k2"><span>คำที่บันทึก</span><b>'+sv+' คำ</b><span>รายการที่บันทึกไว้</span></div>'+
    '<div class="k3"><span>เรียนแล้ว</span><b>'+(n-c.new)+' คำ</b><span>คำผิดรอทบทวน '+wr+'</span></div>'+
    '<div class="k4"><span>ความคืบหน้า</span><b>'+Math.round(c.known/n*100)+'%</b><div class="bar" style="margin-top:6px;height:10px;max-width:140px"><i style="width:'+pct(c.known)+';background:var(--green)"></i><i style="width:'+pct(c.learn)+';background:var(--amber)"></i><i style="width:'+pct(c.forgot)+';background:var(--bad)"></i></div></div></div>'+
-   '<div class="modes">'+[['list','📚','คำศัพท์ทั้งหมด'],['quiz','📝','ฝึกทำแบบทดสอบ'],['flash','🃏','แฟลชการ์ด'],['typing','⌨️','พิมพ์คำศัพท์'],['wrong','🔁','ทบทวนคำผิด ('+wr+')'],['saved','♡','คำที่บันทึก ('+sv+')'],['games','🎮','เกม'],['articles','📖','บทความ']].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i>'+m[2]+'</button>'}).join('')+'</div>'+
+   '<div class="modes">'+[['list','📚','คำศัพท์ทั้งหมด'],['quiz','📝','ฝึกทำแบบทดสอบ'],['flash','🃏','แฟลชการ์ด'],['typing','⌨️','พิมพ์คำศัพท์'],['wrong','🔁','ทบทวนคำผิด ('+wr+')'],['saved','♡','คำที่บันทึก ('+sv+')'],['games','🎮','เกม'],['articles','📖','บทความ'],['review','⏰','ทวนตามรอบ'],['settings','💾','สำรองข้อมูล']].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i>'+m[2]+'</button>'}).join('')+'</div>'+
    '<div class="card" style="margin-top:12px"><b>ทวนตามรอบ (SRS)</b><div class="grid" style="margin-top:8px">'+
    [['due','ถึงรอบทวน'],['forgot','ลืม'],['learn','กำลังจำ'],['known','จำได้แล้ว'],['new','ยังไม่เรียน']].map(function(x){return '<div class="stat"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></div>'}).join('')+
    '</div><div class="row" style="margin-top:10px"><button class="btn pri" id="go-rev"'+(c.due+c.forgot?'':' disabled')+'>ทวนคำที่ถึงรอบ ('+(c.due)+')</button>'+
@@ -347,7 +348,7 @@ function quizT(v){
     if(d.sv){ tyToggle('saved',w.h,!sv); quizT(v); return true } });
 }
 function qBind(v,o,fn,extra){
-  v.onclick=function(e){ var t=e.target.closest('button'); if(!t) return; var d=t.dataset;
+  v.onclick=function(e){ var t=e.target.closest('button,[data-flip]'); if(!t) return; var d=t.dataset;
     if(extra&&extra(d)) return;
     if(d.say) return speak(d.say);
     if(d.src){ o.src=d.src; o.list=null; return fn(v) }
