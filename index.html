@@ -319,8 +319,8 @@ function list(v){
   v.onclick=function(e){ tableClick(e,function(){ list(v) }) };
 }
 function savedT(v){ var SV=tyGet('saved'), L=words.filter(function(w){return SV.indexOf(w.h)>=0});
-  v.innerHTML='<div class="card"><b>♡ คำศัพท์ที่บันทึก</b> <span class="muted">('+L.length+' คำ)</span>'+(L.length?wordTable(L)+'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="flash">ฝึกด้วยแฟลชการ์ด</button><button class="btn" data-go="typing">ฝึกพิมพ์</button></div>':'<p class="muted">ยังไม่มีคำที่บันทึก — กด ♡ ที่หน้าคำศัพท์ แบบทดสอบ หรือแฟลชการ์ด</p>')+'</div>';
-  v.onclick=function(e){ var g=e.target.dataset.go; if(g){ FL.src='saved'; TY.src='saved'; TY.list=null; FL.list=null; tab=g; return render() } tableClick(e,function(){ savedT(v) }) };
+  v.innerHTML='<div class="card"><b>♡ คำศัพท์ที่บันทึก</b> <span class="muted">('+L.length+' คำ)</span>'+(L.length?wordTable(L)+'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="quiz">📝 แบบทดสอบ</button><button class="btn pri" data-go="flash">🃏 แฟลชการ์ด</button><button class="btn" data-go="typing">⌨️ ฝึกพิมพ์</button><button class="btn" data-go="games">🎮 เกม</button></div>':'<p class="muted">ยังไม่มีคำที่บันทึก — กด ♡ ที่หน้าคำศัพท์ แบบทดสอบ หรือแฟลชการ์ด</p>')+'</div>';
+  v.onclick=function(e){ var g=e.target.dataset.go; if(g){ QZ.src=FL.src=TY.src='saved'; QZ.list=FL.list=TY.list=null; pool='saved'; tab=g; return render() } tableClick(e,function(){ savedT(v) }) };
 }
 function wrongT(v){ var WR=tyGet('wrong'), L=words.filter(function(w){return WR.indexOf(w.h)>=0});
   v.innerHTML='<div class="card"><b>🔁 ทบทวนคำผิด</b> <span class="muted">('+L.length+' คำ — ตอบผิดในแบบทดสอบ / พิมพ์ จะเข้ามาที่นี่ ตอบถูกแล้วจะออกเอง)</span>'+(L.length?wordTable(L)+'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="quiz">ทำแบบทดสอบคำผิด</button><button class="btn" data-go="typing">ฝึกพิมพ์คำผิด</button><button class="btn" data-go="flash">แฟลชการ์ดคำผิด</button></div>':'<p class="muted">ยังไม่มีคำผิด เก่งมาก!</p>')+'</div>';
@@ -383,15 +383,15 @@ function detail(w){
 
 // ---------- เกม ----------
 var pool='all';
-function poolWords(){
+function poolWords(){ var SV=tyGet('saved'), WR=tyGet('wrong');
   var P=words.filter(function(w){ var s=status(w);
-    return pool==='all'||(pool==='weak'?(s==='forgot'||isDue(w)):s!=='new') });
+    return pool==='all'||(pool==='saved'?SV.indexOf(w.h)>=0:pool==='wrong'?WR.indexOf(w.h)>=0:pool==='weak'?(s==='forgot'||isDue(w)):s!=='new') });
   return P;
 }
 function games(v){
   var P=poolWords();
   v.innerHTML='<div class="card"><div class="row"><span class="muted">เล่นกับคำ:</span><select id="pool">'+
-   [['all','ทุกคำ'],['weak','เฉพาะคำที่ลืม / ถึงรอบ'],['seen','คำที่เคยเรียนแล้ว']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pool?' selected':'')+'>'+o[1]+'</option>'}).join('')+
+   [['all','ทุกคำ'],['saved','♡ คำที่บันทึก ('+tyGet('saved').length+')'],['wrong','🔁 คำผิด ('+tyGet('wrong').length+')'],['weak','เฉพาะคำที่ลืม / ถึงรอบ'],['seen','คำที่เคยเรียนแล้ว']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pool?' selected':'')+'>'+o[1]+'</option>'}).join('')+
    '</select><span class="muted">('+P.length+' คำ)</span></div><p class="muted" style="margin:8px 0 0">ตอบผิดในเกม → คำนั้นถูกนับว่า "ลืม" และกลับมาให้ทวนเร็วขึ้น</p></div>'+
    '<div class="grid">'+
    '<div class="card"><b>🧩 จับคู่</b><p class="muted">จับคู่คำจีนกับความหมายไทย ครั้งละ 6 คู่</p><button class="btn pri" data-gm="match">เล่น</button></div>'+
