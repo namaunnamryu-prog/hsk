@@ -95,6 +95,9 @@
 #hskapp .vt td,#hskapp .vt th{padding:9px 6px;border-bottom:1px dashed var(--line);text-align:left}
 #hskapp .vt th{font-weight:500;color:var(--mute);font-size:13px}
 #hskapp .vt .zh{font-size:22px;color:var(--green);cursor:pointer}
+#hskapp .vt .exr .zh{font-size:17px;color:var(--ink);cursor:default}
+#hskapp .vt .exr td{border-bottom:1px dashed var(--line);padding-top:0}
+#hskapp .ib.ex{min-width:28px}
 #hskapp .ib{font:inherit;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 #hskapp .ib.on{color:var(--pinkink);border-color:var(--pinkink);background:var(--pink)}
 #hskapp .pg{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
@@ -294,8 +297,9 @@ function sentHTML(list){ return '<div style="margin-top:8px">'+list.map(function
 // ---------- รายการคำศัพท์ ----------
 var filt='all', q='', page=0;
 function wordRow(w,i){ var sv=tyGet('saved').indexOf(w.h)>=0, st=ST[status(w)];
-  return '<tr><td class="muted">'+(i+1)+'</td><td class="zh" data-h="'+esc(w.h)+'">'+esc(w.h)+'</td><td class="py" style="text-align:left">'+esc(w.p)+'</td><td>'+esc(w.t)+' <span class="tag '+st[1]+'">'+st[0]+'</span></td>'+
-   '<td style="white-space:nowrap"><button class="ib" data-say="'+esc(w.h)+'">▶</button> <button class="ib'+(sv?' on':'')+'" data-sv="'+esc(w.h)+'">'+(sv?'♥':'♡')+'</button></td></tr>' }
+  return '<tr><td class="muted" style="white-space:nowrap"><button class="ib ex" data-ex="1" title="ดูประโยค">▸</button> '+(i+1)+'</td><td class="zh" data-h="'+esc(w.h)+'">'+esc(w.h)+'</td><td class="py" style="text-align:left">'+esc(w.p)+'</td><td>'+esc(w.t)+' <span class="tag '+st[1]+'">'+st[0]+'</span></td>'+
+   '<td style="white-space:nowrap"><button class="ib" data-say="'+esc(w.h)+'">▶</button> <button class="ib'+(sv?' on':'')+'" data-sv="'+esc(w.h)+'">'+(sv?'♥':'♡')+'</button></td></tr>'+
+   '<tr class="exr" hidden><td></td><td colspan="4">'+w.s.slice(0,3).map(function(x){return '<div class="sent"><div class="zh">'+esc(x[0])+' <button class="spk" data-say="'+esc(x[0])+'">🔊</button></div><div class="p">'+esc(x[1])+'</div><div>'+esc(x[2])+'</div></div>'}).join('')+'</td></tr>' }
 function wordTable(L,v,again){
   var per=15, pages=Math.max(1,Math.ceil(L.length/per)); if(page>=pages) page=pages-1;
   var h='<table class="vt"><tr><th>#</th><th>คำศัพท์</th><th>พินอิน</th><th>ความหมายไทย</th><th>ฟัง / บันทึก</th></tr>'+
@@ -304,6 +308,7 @@ function wordTable(L,v,again){
   return h;
 }
 function tableClick(e,again){ var d=e.target.dataset;
+  if(d.ex){ var r=e.target.closest('tr').nextElementSibling; r.hidden=!r.hidden; e.target.textContent=r.hidden?'▸':'▾'; return true }
   if(d.say){ speak(d.say); return true }
   if(d.sv){ tyToggle('saved',d.sv,tyGet('saved').indexOf(d.sv)<0); again(); return true }
   if(d.pg!==undefined){ page=+d.pg; again(); return true }
