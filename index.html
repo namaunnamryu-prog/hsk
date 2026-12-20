@@ -216,8 +216,8 @@ function grade(w,q){ // 0=ลืม 1=ยาก 2=จำได้
 var ZHV=null, RATE=+(localStorage.getItem('hsk_rate')||.85);
 function pickV(){ try{ var V=speechSynthesis.getVoices(); ZHV=V.filter(function(v){return /zh[-_]CN/i.test(v.lang)})[0]||V.filter(function(v){return /^zh/i.test(v.lang)||/Chinese|中文|普通话/.test(v.name)})[0]||null }catch(e){} }
 try{ pickV(); speechSynthesis.onvoiceschanged=pickV }catch(e){}
-function speak(t,end){ try{ var S=speechSynthesis; if(!ZHV) pickV(); S.cancel(); S.resume();
-  var u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; if(ZHV) u.voice=ZHV; u.rate=RATE; u.volume=1; u.onstart=function(){u._st=1}; if(end){ u.onend=end; u.onerror=end }
+function speak(t,end,rt){ try{ var S=speechSynthesis; if(!ZHV) pickV(); S.cancel(); S.resume();
+  var u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; if(ZHV) u.voice=ZHV; u.rate=rt||RATE; u.volume=1; u.onstart=function(){u._st=1}; if(end){ u.onend=end; u.onerror=end }
   window._u=u; setTimeout(function(){ S.speak(u); setTimeout(function(){ if(!u._st&&!S.speaking&&window._u===u){ S.cancel(); S.speak(u) } },400) },60) }catch(e){} }
 setInterval(function(){ try{ if(speechSynthesis.speaking) speechSynthesis.resume() }catch(e){} },5000);
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
@@ -244,9 +244,9 @@ $('hsk-level').innerHTML=LEVELS.map(function(l){return '<option value="'+l+'"'+(
 $('hsk-level').onchange=function(){ level=+this.value; TY.list=null; QZ.list=null; FL.list=null; page=0; LS.setItem('hsk_level',level); loadLevel(render) };
 
 function render(){ nav(); var v=$('hsk-view'); v.onclick=null;
-  if(tab==='talk'||tab==='rescue') return ({talk:talk,rescue:rescue})[tab](v);
+  if(tab==='talk'||tab==='rescue'||tab==='lsn') return ({talk:talk,rescue:rescue,lsn:lsn})[tab](v);
   if(!words.length){ v.innerHTML='<div class="card center muted">ระดับนี้ยังไม่มีคำศัพท์ — กำลังทยอยเพิ่ม</div>'; return }
-  ({home:home,review:review,list:list,games:games,typing:typing,quiz:quizT,flash:flash,wrong:wrongT,saved:savedT,articles:articles,settings:settings,talk:talk,rescue:rescue})[tab](v);
+  ({home:home,review:review,list:list,games:games,typing:typing,quiz:quizT,flash:flash,wrong:wrongT,saved:savedT,articles:articles,settings:settings,talk:talk,rescue:rescue,lsn:lsn,dict:dict})[tab](v);
 }
 
 // ---------- หน้าแรก ----------
@@ -257,7 +257,7 @@ function home(v){
    '<div class="k2"><span>คำที่บันทึก</span><b>'+sv+' คำ</b><span>รายการที่บันทึกไว้</span></div>'+
    '<div class="k3"><span>เรียนแล้ว</span><b>'+(n-c.new)+' คำ</b><span>คำผิดรอทบทวน '+wr+'</span></div>'+
    '<div class="k4"><span>ความคืบหน้า</span><b>'+Math.round(c.known/n*100)+'%</b><div class="bar" style="margin-top:6px;height:10px;max-width:140px"><i style="width:'+pct(c.known)+';background:var(--green)"></i><i style="width:'+pct(c.learn)+';background:var(--amber)"></i><i style="width:'+pct(c.forgot)+';background:var(--bad)"></i></div></div></div>'+
-   '<div class="modes">'+[['list','📚','คำศัพท์ทั้งหมด'],['quiz','📝','ฝึกทำแบบทดสอบ'],['flash','🃏','แฟลชการ์ด'],['typing','⌨️','พิมพ์คำศัพท์'],['wrong','🔁','ทบทวนคำผิด ('+wr+')'],['saved','♡','คำที่บันทึก ('+sv+')'],['games','🎮','เกม'],['talk','💬','ฝึกสนทนา'],['rescue','🆘','ประโยคช่วยชีวิต'],['articles','📖','บทความ'],['review','⏰','ทวนตามรอบ'],['settings','💾','สำรองข้อมูล']].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i>'+m[2]+'</button>'}).join('')+'</div>'+
+   '<div class="modes">'+[['list','📚','คำศัพท์ทั้งหมด'],['quiz','📝','ฝึกทำแบบทดสอบ'],['flash','🃏','แฟลชการ์ด'],['typing','⌨️','พิมพ์คำศัพท์'],['wrong','🔁','ทบทวนคำผิด ('+wr+')'],['saved','♡','คำที่บันทึก ('+sv+')'],['games','🎮','เกม'],['talk','💬','ฝึกสนทนา'],['rescue','🆘','ประโยคช่วยชีวิต'],['lsn','🎧','ฟังแล้วตอบ'],['dict','✍️','ฟังแล้วเขียน'],['articles','📖','บทความ'],['review','⏰','ทวนตามรอบ'],['settings','💾','สำรองข้อมูล']].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i>'+m[2]+'</button>'}).join('')+'</div>'+
    '<div class="card" style="margin-top:12px"><b>ทวนตามรอบ (SRS)</b><div class="grid" style="margin-top:8px">'+
    [['due','ถึงรอบทวน'],['forgot','ลืม'],['learn','กำลังจำ'],['known','จำได้แล้ว'],['new','ยังไม่เรียน']].map(function(x){return '<div class="stat"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></div>'}).join('')+
    '</div><div class="row" style="margin-top:10px"><button class="btn pri" id="go-rev"'+(c.due+c.forgot?'':' disabled')+'>ทวนคำที่ถึงรอบ ('+(c.due)+')</button>'+
@@ -593,6 +593,50 @@ function rescue(v){ loadTalk(function(){
   v.innerHTML='<div class="card"><b>🆘 ประโยคช่วยชีวิต</b><p class="muted">ใช้ตอนฟังไม่ทัน พูดไม่ออก หรืออยากซื้อเวลาคิด — ท่องให้ขึ้นใจ จะไม่มึนเวลาคุยกับคนจีน</p>'+
    HSK_TALK.rescue.map(function(x){return '<div class="sent"><div class="zh" style="font-size:20px">'+esc(x[0])+' <button class="ib" data-say="'+esc(x[0])+'">🔊</button></div><div class="muted">'+esc(x[1])+'</div><div>'+esc(x[2])+'</div></div>'}).join('')+'</div>';
   v.onclick=function(e){ var b=e.target.closest('[data-say]'); if(b) speak(b.dataset.say) } }) }
+// ---------- ฟังแล้วตอบ ----------
+var LN={q:null,ok:0,n:0};
+function lsnPairs(){ var P=[]; HSK_TALK.scenes.forEach(function(S){ for(var i=0;i+1<S.l.length;i++) if(S.l[i][0]!==S.l[i+1][0]) P.push({q:S.l[i],a:S.l[i+1],t:S.t,lv:S.lv}) }); return P }
+function lsn(v){ loadTalk(function(){ var P=lsnPairs();
+  if(!LN.q){ var x=P[Math.random()*P.length|0], o=shuffle(P.filter(function(y){return y.a[1]!==x.a[1]})).slice(0,3).map(function(y){return y.a}); LN.q={x:x,o:shuffle([x.a].concat(o)),pick:null}; setTimeout(function(){speak(x.q[1])},150) }
+  var Q=LN.q, x=Q.x;
+  v.innerHTML='<div class="card"><b>🎧 ฟังแล้วตอบ</b> <span class="muted">ฟังประโยค (ไม่ดูตัวหนังสือ) แล้วเลือกคำตอบที่เหมาะสมที่สุด · ถูก '+LN.ok+' / '+LN.n+'</span>'+
+   '<div class="center" style="margin:14px 0"><button class="btn pri" data-play="1" style="font-size:20px">🔊 ฟังอีกครั้ง</button> <button class="btn" data-slow="1">🐢 ฟังช้า</button></div>'+
+   (Q.pick?'<div class="sent"><div class="zh" style="font-size:20px">'+esc(x.q[1])+'</div><div class="muted">'+esc(x.q[2])+'</div><div>'+esc(x.q[3])+'</div><div class="muted">จากบท: '+esc(x.t)+'</div></div>':'')+
+   '<div class="opts">'+Q.o.map(function(a,i){ var c=''; if(Q.pick){ if(a===x.a) c=' ok'; else if(Q.pick===i+1) c=' bad' } return '<button class="opt'+c+'" data-o="'+(i+1)+'"><span class="zh">'+esc(a[1])+'</span>'+(Q.pick?'<br><small class="muted">'+esc(a[2])+' · '+esc(a[3])+'</small>':'')+'</button>'}).join('')+'</div>'+
+   (Q.pick?'<div class="center" style="margin-top:10px"><button class="btn pri" data-nx="1">ข้อต่อไป ▶</button></div>':'')+'</div>';
+  v.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
+    if(d.play) return speak(x.q[1]);
+    if(d.slow) return speak(x.q[1],null,.55);
+    if(d.o&&!Q.pick){ Q.pick=+d.o; LN.n++; var a=Q.o[Q.pick-1]; if(a===x.a) LN.ok++; speak(a[1]); return lsn(v) }
+    if(d.o&&Q.pick) return speak(Q.o[+d.o-1][1]);
+    if(d.nx){ LN.q=null; lsn(v) } } }) }
+// ---------- ฟังแล้วเขียน (Dictation) ----------
+var DC={src:'word',cur:null,ok:0,n:0,done:false,in:''};
+function dNormH(t){ return t.replace(/[^\u4e00-\u9fff]/g,'') }
+function dNormP(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/u:/g,'v').replace(/[^a-z]/g,'') }
+function dOk(u,c){ return /[\u4e00-\u9fff]/.test(u)?dNormH(u)===dNormH(c[0]):(!!u&&dNormP(u)===dNormP(c[1])) }
+function dict(v){ var go=function(){
+  if(!DC.cur){ var pool=DC.src==='talk'?[].concat.apply([],HSK_TALK.scenes.map(function(S){return S.l.map(function(l){return [l[1],l[2],l[3]]})})):[].concat.apply([],words.map(function(w){return (w.s||[]).slice(0,5)}));
+    pool=pool.filter(function(x){return x&&x[0]&&x[0].length<=(DC.src==='word'?18:30)}); DC.cur=pool[Math.random()*pool.length|0]; DC.done=false; DC.in=''; setTimeout(function(){speak(DC.cur[0])},150) }
+  var c=DC.cur, res='';
+  if(DC.done){ var u=DC.in, isH=/[\u4e00-\u9fff]/.test(u), ok=dOk(u,c), diff='';
+    if(isH){ var A=dNormH(c[0]), B=dNormH(u); for(var i=0;i<A.length;i++) diff+='<span style="'+(B[i]===A[i]?'color:var(--green)':'color:var(--bad);text-decoration:underline')+'">'+A[i]+'</span>' }
+    res='<div class="sent"><div style="font-size:22px">'+(ok?'✅ ถูกต้อง!':'❌ ยังไม่ตรง')+'</div><div class="muted">คุณพิมพ์: '+esc(u||'(ว่าง)')+'</div>'+(isH&&!ok?'<div class="zh" style="font-size:22px">'+diff+' <span class="muted" style="font-size:13px">(สีแดง = ตัวที่ผิด/ขาด)</span></div>':'')+'<div class="zh" style="font-size:22px">'+esc(c[0])+'</div><div class="muted">'+esc(c[1])+'</div><div>'+esc(c[2])+'</div></div><div class="center"><button class="btn pri" data-nx="1">ข้อต่อไป ▶</button></div>' }
+  v.innerHTML='<div class="card"><b>✍️ ฟังแล้วเขียน</b> <span class="muted">ฟังแล้วพิมพ์ตาม — พิมพ์ตัวจีน หรือพินอินไม่ต้องใส่วรรณยุกต์ก็ได้ · ถูก '+DC.ok+' / '+DC.n+'</span>'+
+   '<div class="seg" style="margin-top:8px"><button class="btn'+(DC.src==='word'?' on':'')+'" data-src="word">ประโยคจากคำศัพท์ HSK '+level+'</button><button class="btn'+(DC.src==='talk'?' on':'')+'" data-src="talk">ประโยคจากบทสนทนา</button></div>'+
+   '<div class="center" style="margin:14px 0"><button class="btn pri" data-say="1" style="font-size:20px">🔊 ฟัง</button> <button class="btn" data-slow="1">🐢 ฟังช้า</button> '+(DC.done?'':'<button class="btn" data-hint="1">💡 ดูคำแปล</button>')+'</div><div id="dhint" class="center muted"></div>'+
+   (DC.done?'':'<div class="row"><input id="din" style="flex:1;font-size:18px;padding:8px" placeholder="พิมพ์สิ่งที่ได้ยิน…" autocomplete="off"><button class="btn pri" data-chk="1">ตรวจ</button></div><div class="center" style="margin-top:6px"><button class="btn" data-skip="1">ข้าม / ดูเฉลย</button></div>')+res+'</div>';
+  var I=$('din'); if(I){ I.onkeydown=function(e){ if(e.key==='Enter') chk() } }
+  function chk(){ DC.in=($('din')||{}).value||''; DC.done=true; DC.n++; if(dOk(DC.in,c)) DC.ok++; dict(v) }
+  v.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
+    if(d.say) return speak(c[0]);
+    if(d.slow) return speak(c[0],null,.55);
+    if(d.hint){ $('dhint').textContent=c[2]; return }
+    if(d.chk) return chk();
+    if(d.skip){ DC.in=''; DC.done=true; DC.n++; return dict(v) }
+    if(d.src){ DC.src=d.src; DC.cur=null; return dict(v) }
+    if(d.nx){ DC.cur=null; dict(v) } } };
+  DC.src==='talk'?loadTalk(go):go() }
 function articles(v){
   if(!arts.length){ v.innerHTML='<div class="card center muted">ระดับนี้ยังไม่มีบทความ</div>'; return }
   if(artI<0){
