@@ -336,9 +336,11 @@ function wrongT(v){ var WR=tyGet('wrong'), L=words.filter(function(w){return WR.
 var QZ={src:'all',rand:false,i:0,list:null,ans:{},ok:0};
 function srcList(src){ var A=src==='wrong'?tyGet('wrong'):src==='saved'?tyGet('saved'):null; return A?words.filter(function(w){return A.indexOf(w.h)>=0}):words.slice() }
 function srcSeg(o){ return '<div class="seg">'+[['all','คำทั้งหมด'],['wrong','คำผิด ('+tyGet('wrong').length+')'],['saved','ที่บันทึก ('+tyGet('saved').length+')']].map(function(x){return '<button class="btn'+(o.src===x[0]?' on':'')+'" data-src="'+x[0]+'">'+x[1]+'</button>'}).join('')+
-  '<button class="btn'+(o.rand?' on':'')+'" data-rand="1">🔀 '+(o.rand?'แบบสุ่ม':'ตามลำดับ')+'</button></div>' }
+  (o===QZ?'<button class="btn" data-qback="1">'+(o.rand?'🔀 แบบสุ่ม':'🔤 แบบเรียงคำ')+' · เปลี่ยนรูปแบบ</button>':'<button class="btn'+(o.rand?' on':'')+'" data-rand="1">🔀 '+(o.rand?'แบบสุ่ม':'ตามลำดับ')+'</button>')+'</div>' }
 function quizT(v){
-  if(!QZ.list&&QZ.lv!==level){ QZ.lv=level; try{ var S=JSON.parse(LS.getItem('hsk_qz_'+level)); if(S&&S.list){ var M={}; words.forEach(function(x){M[x.h]=x}); var g=function(h){return M[h]}; QZ.src=S.src; QZ.rand=S.rand; QZ.i=S.i; QZ.ok=S.ok; QZ.list=S.list.map(g).filter(Boolean); QZ.ans={}; for(var k in S.ans){ QZ.ans[k]={opts:S.ans[k].opts.map(g).filter(Boolean),pick:S.ans[k].pick} } if(QZ.i>=QZ.list.length) QZ.list=null } }catch(e){} }
+  if(QZ.pick!==level){ v.innerHTML='<div class="card"><b>📝 ฝึกทำแบบทดสอบ</b><p class="muted">เลือกรูปแบบ (แต่ละแบบจำข้อที่ทำค้างไว้แยกกัน)</p><div class="grid"><div class="card"><b>🔤 ทดสอบแบบเรียงคำ</b><p class="muted">ไล่ตามลำดับคำศัพท์</p><button class="btn pri" data-qm="s">เริ่ม / ทำต่อ</button></div><div class="card"><b>🔀 ทดสอบแบบสุ่ม</b><p class="muted">คำไม่เรียงกัน สุ่มใหม่ทุกรอบที่ทำครบ</p><button class="btn pri" data-qm="r">เริ่ม / ทำต่อ</button></div></div></div>';
+    v.onclick=function(e){ var m=e.target.dataset.qm; if(!m) return; QZ.pick=level; QZ.rand=m==='r'; QZ.list=null; QZ.lv=null; quizT(v) }; return }
+  if(!QZ.list&&QZ.lv!==level){ QZ.lv=level; try{ var S=JSON.parse(LS.getItem('hsk_qz_'+level+(QZ.rand?'_r':'_s'))); if(S&&S.list){ var M={}; words.forEach(function(x){M[x.h]=x}); var g=function(h){return M[h]}; QZ.src=S.src; QZ.i=S.i; QZ.ok=S.ok; QZ.list=S.list.map(g).filter(Boolean); QZ.ans={}; for(var k in S.ans){ QZ.ans[k]={opts:S.ans[k].opts.map(g).filter(Boolean),pick:S.ans[k].pick} } if(QZ.i>=QZ.list.length) QZ.list=null } }catch(e){} }
   if(!QZ.list){ QZ.list=QZ.rand?shuffle(srcList(QZ.src)):srcList(QZ.src); QZ.i=0; QZ.ans={}; QZ.ok=0 }
   var L=QZ.list, w=L[QZ.i], h='<div class="card"><b>📝 ฝึกทำแบบทดสอบ</b> <span class="muted">เลือกคำภาษาจีนที่ความหมายตรงกัน</span>'+srcSeg(QZ);
   if(!w){ v.innerHTML=h+'<p class="center muted">ยังไม่มีคำในกลุ่มนี้</p></div>'; return qBind(v,QZ,quizT) }
@@ -349,7 +351,7 @@ function quizT(v){
    A.opts.map(function(o){ var cls=A.pick?(o.h===w.h?' ok':o.h===A.pick?' bad':''):''; return '<button class="opt center'+cls+'" data-pick="'+esc(o.h)+'"><span class="zh" style="font-size:26px">'+esc(o.h)+'</span><div class="py">'+esc(o.p)+'</div></button>'}).join('')+'</div>'+
    '<div id="fb" class="center" style="min-height:30px;margin-top:8px">'+(A.pick?(A.pick===w.h?'✅ ถูกต้อง':'❌ คำตอบคือ <b class="zh">'+esc(w.h)+'</b> '+esc(w.p)):'')+'</div>'+
    '<div class="row" style="justify-content:center"><button class="btn" data-mv="-1"'+(QZ.i?'':' disabled')+'>ข้อก่อนหน้า</button><button class="btn pri" data-mv="1">ข้อต่อไป</button></div></div>';
-  v.innerHTML=h; QZ.lv=level; var SA={}; for(var k in QZ.ans) SA[k]={opts:QZ.ans[k].opts.map(function(x){return x.h}),pick:QZ.ans[k].pick}; try{ LS.setItem('hsk_qz_'+level,JSON.stringify({src:QZ.src,rand:QZ.rand,i:QZ.i,ok:QZ.ok,list:L.map(function(x){return x.h}),ans:SA})) }catch(e){}
+  v.innerHTML=h; QZ.lv=level; var SA={}; for(var k in QZ.ans) SA[k]={opts:QZ.ans[k].opts.map(function(x){return x.h}),pick:QZ.ans[k].pick}; try{ LS.setItem('hsk_qz_'+level+(QZ.rand?'_r':'_s'),JSON.stringify({src:QZ.src,rand:QZ.rand,i:QZ.i,ok:QZ.ok,list:L.map(function(x){return x.h}),ans:SA})) }catch(e){}
   qBind(v,QZ,quizT,function(d){
     if(d.pick&&!A.pick){ A.pick=d.pick; var ok=d.pick===w.h; if(ok) QZ.ok++; grade(w,ok?2:0); tyToggle('wrong',w.h,!ok); speak(w.h); quizT(v); return true }
     if(d.sv){ tyToggle('saved',w.h,!sv); quizT(v); return true } });
@@ -357,6 +359,7 @@ function quizT(v){
 function qBind(v,o,fn,extra){
   v.onclick=function(e){ var t=e.target.closest('button,[data-flip]'); if(!t) return; var d=t.dataset;
     if(extra&&extra(d)) return;
+    if(d.qback){ o.pick=null; return fn(v) }
     if(d.say) return speak(d.say);
     if(d.src){ o.src=d.src; o.list=null; return fn(v) }
     if(d.rand){ o.rand=!o.rand; o.list=null; return fn(v) }
