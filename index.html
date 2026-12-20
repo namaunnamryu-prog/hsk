@@ -402,12 +402,22 @@ function games(v){
    [['all','ทุกคำ'],['saved','♡ คำที่บันทึก ('+tyGet('saved').length+')'],['wrong','🔁 คำผิด ('+tyGet('wrong').length+')'],['weak','เฉพาะคำที่ลืม / ถึงรอบ'],['seen','คำที่เคยเรียนแล้ว']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pool?' selected':'')+'>'+o[1]+'</option>'}).join('')+
    '</select><span class="muted">('+P.length+' คำ)</span></div><p class="muted" style="margin:8px 0 0">ตอบผิดในเกม → คำนั้นถูกนับว่า "ลืม" และกลับมาให้ทวนเร็วขึ้น</p></div>'+
    '<div class="grid">'+
-   '<div class="card"><b>🧩 จับคู่</b><p class="muted">จับคู่คำจีนกับความหมายไทย ครั้งละ 6 คู่</p><button class="btn pri" data-gm="match">เล่น</button></div>'+
+   '<div class="card"><b>🧩 จับคู่</b><p class="muted">จับคู่คำจีนกับความหมายไทย ครั้งละ 10 คู่ · เลือกคำที่ยังไม่เคยเล่นก่อน</p>'+mProg(P)+'<button class="btn pri" data-gm="match">เล่น</button> <button class="btn" data-ml="1">📋 ดูคำที่เล่นแล้ว/ยังไม่เล่น</button></div>'+
    '<div class="card"><b>✏️ เติมคำในช่องว่าง</b><p class="muted">เลือกคำที่หายไปจากประโยค</p><button class="btn pri" data-gm="fill">เล่น</button></div>'+
    '<div class="card"><b>🎯 เลือกความหมาย</b><p class="muted">5 ช้อยส์ สลับได้ จีน→ไทย / ไทย→จีน</p><button class="btn pri" data-gm="zh2th">จีน→ไทย</button> <button class="btn pri" data-gm="th2zh">ไทย→จีน</button></div>'+
    '<div class="card"><b>🎧 ฟังเสียง</b><p class="muted">ฟังแล้วเลือกคำที่ได้ยิน (5 ช้อยส์)</p><button class="btn pri" data-gm="listen">เล่น</button></div></div>';
   $('pool').onchange=function(){ pool=this.value; games(v) };
-  v.onclick=function(e){ var g=e.target.dataset.gm; if(g) launch(g) };
+  v.onclick=function(e){ var d=e.target.dataset; if(d.gm) launch(d.gm); if(d.ml) mList(v) };
+}
+function mGet(){ try{ return JSON.parse(LS.getItem('hsk_mplayed_'+level))||[] }catch(e){ return [] } }
+function mProg(P){ var M=mGet(), n=P.filter(function(w){return M.indexOf(w.h)>=0}).length, pc=P.length?Math.round(n*100/P.length):0;
+  return '<p style="margin:6px 0">เล่นแล้ว <b>'+n+'</b> / '+P.length+' คำ · เหลือ '+(P.length-n)+'</p><div style="height:8px;background:#0002;border-radius:4px;margin-bottom:8px"><div style="height:8px;width:'+pc+'%;background:#4caf50;border-radius:4px"></div></div>' }
+function mList(v){ var P=poolWords(), M=mGet(), done=P.filter(function(w){return M.indexOf(w.h)>=0}), todo=P.filter(function(w){return M.indexOf(w.h)<0});
+  var chip=function(w){return '<span style="display:inline-block;margin:3px;padding:3px 8px;border-radius:6px;background:#0001" title="'+esc(w.t)+'">'+esc(w.h)+'</span>'};
+  v.innerHTML='<div class="card"><b>🧩 จับคู่ — ความคืบหน้า</b>'+mProg(P)+'<div class="row"><button class="btn pri" data-gm="match">เล่นต่อ</button><button class="btn" data-bk="1">← กลับหน้าเกม</button><button class="btn" data-rs="1">เริ่มนับใหม่</button></div></div>'+
+   '<div class="card"><b>⬜ ยังไม่เล่น ('+todo.length+')</b><div class="zh">'+todo.map(chip).join('')+'</div></div>'+
+   '<div class="card"><b>✅ เล่นแล้ว ('+done.length+')</b><div class="zh">'+done.map(chip).join('')+'</div></div>';
+  v.onclick=function(e){ var d=e.target.dataset; if(d.gm) launch('match'); if(d.bk){ tab='games'; render() } if(d.rs&&confirm('ล้างประวัติคำที่เล่นแล้วของระดับนี้?')){ LS.removeItem('hsk_mplayed_'+level); mList(v) } };
 }
 function endGame(score,total,again){
   var v=$('hsk-view');
@@ -420,7 +430,7 @@ function distract(w,n,field){ // ช้อยส์หลอกจากระ�
 }
 // เกม 1: จับคู่
 function gMatch(){
-  var v=$('hsk-view'), set=shuffle(poolWords()).slice(0,6), L=shuffle(set), R=shuffle(set), sel=null, left=set.length, miss={}, t0=Date.now();
+  var v=$('hsk-view'), M0=mGet(), P0=poolWords(), set=shuffle(P0.filter(function(w){return M0.indexOf(w.h)<0})).concat(shuffle(P0.filter(function(w){return M0.indexOf(w.h)>=0}))).slice(0,10), L=shuffle(set), R=shuffle(set), sel=null, left=set.length, miss={}, t0=Date.now();
   v.innerHTML='<div class="card"><p class="muted">แตะคำจีน แล้วแตะความหมายที่ตรงกัน</p><div class="match"><div class="opts" id="ml">'+
    L.map(function(w){return '<button class="opt zh" data-s="L" data-h="'+esc(w.h)+'">'+esc(w.h)+'</button>'}).join('')+'</div><div class="opts" id="mr">'+
    R.map(function(w){return '<button class="opt" data-s="R" data-h="'+esc(w.h)+'">'+esc(w.t)+'</button>'}).join('')+'</div></div></div><div class="center" style="margin-top:4px"><button class="btn" data-back="1">← ย้อนกลับหน้าเกม</button></div>';
@@ -428,7 +438,7 @@ function gMatch(){
     if(b.dataset.s==='L') speak(b.dataset.h);
     if(!sel||sel.dataset.s===b.dataset.s){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return }
     if(sel.dataset.h===b.dataset.h){ [sel,b].forEach(function(x){x.classList.add('gone')}); left--;
-      if(left===0){ var sc=0; set.forEach(function(w){ if(miss[w.h]) grade(w,0); else { grade(w,2); sc++ } });
+      if(left===0){ var M=mGet(); set.forEach(function(w){ if(M.indexOf(w.h)<0) M.push(w.h) }); LS.setItem('hsk_mplayed_'+level,JSON.stringify(M)); var sc=0; set.forEach(function(w){ if(miss[w.h]) grade(w,0); else { grade(w,2); sc++ } });
         setTimeout(function(){ endGame(sc,set.length,gMatch) },300) } }
     else { var h=(sel.dataset.s==='L'?sel:b).dataset.h; miss[h]=1; [sel,b].forEach(function(x){x.classList.add('bad'); setTimeout(function(){x.classList.remove('bad')},400)}); sel.classList.remove('sel') }
     sel=null; };
