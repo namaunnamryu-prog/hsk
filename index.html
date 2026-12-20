@@ -214,12 +214,34 @@ function grade(w,q){ // 0=ลืม 1=ยาก 2=จำได้
   r.last=q; r.rp++; srs[k(w)]=r; save();
 }
 var ZHV=null, RATE=+(localStorage.getItem('hsk_rate')||.85);
-function pickV(){ try{ var V=speechSynthesis.getVoices(); ZHV=V.filter(function(v){return /zh[-_]CN/i.test(v.lang)})[0]||V.filter(function(v){return /^zh/i.test(v.lang)||/Chinese|中文|普通话/.test(v.name)})[0]||null }catch(e){} }
+function pickV(){ ZHV=null; try{ var V=speechSynthesis.getVoices(); ZHV=V.filter(function(v){return /zh[-_]CN/i.test(v.lang)})[0]||V.filter(function(v){return /^zh/i.test(v.lang)||/Chinese|中文|普通话/.test(v.name)})[0]||null }catch(e){} }
 try{ pickV(); speechSynthesis.onvoiceschanged=pickV }catch(e){}
-function speak(t,end,rt){ try{ var S=speechSynthesis; if(!ZHV) pickV(); S.cancel(); S.resume();
-  var u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; if(ZHV) u.voice=ZHV; u.rate=rt||RATE; u.volume=1; u.onstart=function(){u._st=1}; if(end){ u.onend=end; u.onerror=end }
-  window._u=u; setTimeout(function(){ S.speak(u); setTimeout(function(){ if(!u._st&&!S.speaking&&window._u===u){ S.cancel(); S.speak(u) } },400) },60) }catch(e){} }
-setInterval(function(){ try{ if(speechSynthesis.speaking) speechSynthesis.resume() }catch(e){} },5000);
+function unlockSpeech(){
+  document.removeEventListener('pointerdown',unlockSpeech,true);
+  document.removeEventListener('touchstart',unlockSpeech,true);
+  try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch(e){}
+}
+document.addEventListener('pointerdown',unlockSpeech,true);
+document.addEventListener('touchstart',unlockSpeech,true);
+function speak(t,end,rt){
+  pickV();
+  function play(voice){
+    try{
+      var S=speechSynthesis, u=new SpeechSynthesisUtterance(t);
+      u.lang='zh-CN'; u.rate=rt||RATE; u.volume=1;
+      if(voice) u.voice=voice;
+      u.onend=end||null;
+      u.onerror=function(e){
+        if(voice && /^(voice-unavailable|language-unavailable|synthesis-failed)$/.test(e.error)) return play(null);
+        if(end) end(e)
+      };
+      window._u=u;
+      if(S.paused) S.resume();
+      S.speak(u)
+    }catch(e){ if(voice) return play(null); if(end) end(e) }
+  }
+  play(ZHV)
+}
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t} return a }
 function obj(a){ return {h:a[0],p:a[1],t:a[2],pos:a[3],s:a[4]} }
@@ -597,7 +619,7 @@ function rescue(v){ loadTalk(function(){
 var LN={q:null,ok:0,n:0};
 function lsnPairs(){ var P=[]; HSK_TALK.scenes.forEach(function(S){ for(var i=0;i+1<S.l.length;i++) if(S.l[i][0]!==S.l[i+1][0]) P.push({q:S.l[i],a:S.l[i+1],t:S.t,lv:S.lv}) }); return P }
 function lsn(v){ loadTalk(function(){ var P=lsnPairs();
-  if(!LN.q){ var x=P[Math.random()*P.length|0], o=shuffle(P.filter(function(y){return y.a[1]!==x.a[1]})).slice(0,3).map(function(y){return y.a}); LN.q={x:x,o:shuffle([x.a].concat(o)),pick:null}; setTimeout(function(){speak(x.q[1])},150) }
+  if(!LN.q){ var x=P[Math.random()*P.length|0], o=shuffle(P.filter(function(y){return y.a[1]!==x.a[1]})).slice(0,3).map(function(y){return y.a}); LN.q={x:x,o:shuffle([x.a].concat(o)),pick:null}; speak(x.q[1]) }
   var Q=LN.q, x=Q.x;
   v.innerHTML='<div class="card"><b>🎧 ฟังแล้วตอบ</b> <span class="muted">ฟังประโยค (ไม่ดูตัวหนังสือ) แล้วเลือกคำตอบที่เหมาะสมที่สุด · ถูก '+LN.ok+' / '+LN.n+'</span>'+
    '<div class="center" style="margin:14px 0"><button class="btn pri" data-play="1" style="font-size:20px">🔊 ฟังอีกครั้ง</button> <button class="btn" data-slow="1">🐢 ฟังช้า</button></div>'+
@@ -617,7 +639,7 @@ function dNormP(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toL
 function dOk(u,c){ return /[\u4e00-\u9fff]/.test(u)?dNormH(u)===dNormH(c[0]):(!!u&&dNormP(u)===dNormP(c[1])) }
 function dict(v){ var go=function(){
   if(!DC.cur){ var pool=DC.src==='talk'?[].concat.apply([],HSK_TALK.scenes.map(function(S){return S.l.map(function(l){return [l[1],l[2],l[3]]})})):[].concat.apply([],words.map(function(w){return (w.s||[]).slice(0,5)}));
-    pool=pool.filter(function(x){return x&&x[0]&&x[0].length<=(DC.src==='word'?18:30)}); DC.cur=pool[Math.random()*pool.length|0]; DC.done=false; DC.in=''; setTimeout(function(){speak(DC.cur[0])},150) }
+    pool=pool.filter(function(x){return x&&x[0]&&x[0].length<=(DC.src==='word'?18:30)}); DC.cur=pool[Math.random()*pool.length|0]; DC.done=false; DC.in=''; speak(DC.cur[0]) }
   var c=DC.cur, res='';
   if(DC.done){ var u=DC.in, isH=/[\u4e00-\u9fff]/.test(u), ok=dOk(u,c), diff='';
     if(isH){ var A=dNormH(c[0]), B=dNormH(u); for(var i=0;i<A.length;i++) diff+='<span style="'+(B[i]===A[i]?'color:var(--green)':'color:var(--bad);text-decoration:underline')+'">'+A[i]+'</span>' }
