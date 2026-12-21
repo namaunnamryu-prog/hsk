@@ -139,6 +139,50 @@
 #hskapp .tq{color:#7a4a1f;font-weight:700}
 #hskapp .tin input{border:2px solid #dfb27a;border-radius:14px}
 #hskapp .btn{border-color:#e3c49a}
+
+/* ===== ธีมน้ำเงินเข้ม (แบบแอป HSK) ===== */
+html,body{background:#11161f}
+#hskapp{--bg:#11161f;--card:#1b2230;--ink:#e9eef7;--mute:#97a3b8;--muted:#97a3b8;--line:#2a3446;--red:#3d8bfd;--redsoft:#1d3152;--green:#4cc38a;--greensoft:#163a2b;--amber:#f5b041;--ambersoft:#3a2f17;--bad:#f06a6a;--badsoft:#3d1d22;--pink:#2c2140;--pinkink:#b48cff;background:var(--bg);background-image:none;color:var(--ink)}
+#hskapp h1{color:#fff}
+#hskapp .hero{background:linear-gradient(160deg,#6fb4ff 0%,#3d8bfd 45%,#2563d6 100%);border:0;border-radius:24px;box-shadow:0 10px 30px rgba(37,99,214,.35)}
+#hskapp .hero:after{content:'HSK';color:rgba(255,255,255,.22);font-family:'Kanit',sans-serif;font-size:54px}
+#hskapp .hero h1{color:#fff}#hskapp .hero .sub{color:#e3eeff}
+#hskapp .ribbon{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:3px 12px}
+#hskapp .card,#hskapp .stat,#hskapp .tstat div,#hskapp .kp>div,#hskapp .fc,#hskapp .w,#hskapp .opt{background:var(--card);border:1px solid var(--line);box-shadow:none}
+#hskapp .kp>div{background:var(--card)}
+#hskapp .kp .k1:before{background:linear-gradient(180deg,#ff8a5c,#f0643a)}
+#hskapp .kp .k2:before{background:linear-gradient(180deg,#ffc94d,#f5a524)}
+#hskapp .kp .k3:before{background:linear-gradient(180deg,#a98bff,#7c5cf5)}
+#hskapp .kp .k4:before{background:linear-gradient(180deg,#5aa8ff,#3a7cf0)}
+#hskapp .kp .k1 b{color:#ff8a5c}#hskapp .kp .k2 b{color:#ffc94d}#hskapp .kp .k3 b{color:#a98bff}#hskapp .kp .k4 b{color:#5aa8ff}
+#hskapp .modes{grid-template-columns:repeat(4,1fr);gap:14px 8px;background:var(--card);border-radius:22px;padding:16px 8px}
+#hskapp .modes button,#hskapp .modes button:first-child,#hskapp .modes button:nth-child(2){flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;background:none;border:0;box-shadow:none;color:var(--mute);font-size:13px;font-weight:400;padding:4px 2px}
+#hskapp .modes button:hover{background:none;color:#fff}
+#hskapp .modes i{width:56px;height:56px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#hskapp .modes button:nth-child(6n+1) i{background:linear-gradient(160deg,#ff9a6b,#f0643a)}
+#hskapp .modes button:nth-child(6n+2) i{background:linear-gradient(160deg,#ffd25e,#f5a524)}
+#hskapp .modes button:nth-child(6n+3) i{background:linear-gradient(160deg,#b9a0ff,#7c5cf5)}
+#hskapp .modes button:nth-child(6n+4) i{background:linear-gradient(160deg,#7cbcff,#3a7cf0)}
+#hskapp .modes button:nth-child(6n+5) i{background:linear-gradient(160deg,#6fe0ff,#22b5e6)}
+#hskapp .modes button:nth-child(6n) i{background:linear-gradient(160deg,#ff8a8a,#e5484d)}
+#hskapp .nav button,#hskapp .btn,#hskapp .ib{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+#hskapp .nav button.on,#hskapp .btn.pri{background:linear-gradient(180deg,#5aa8ff,#2f74e8);border-color:#2f74e8;color:#fff;box-shadow:0 3px 10px rgba(47,116,232,.4)}
+#hskapp .seg{background:var(--card);border:1px solid var(--line)}
+#hskapp .seg button{border:1px solid var(--line)}
+#hskapp .seg button.on{background:linear-gradient(180deg,#5aa8ff,#2f74e8);color:#fff;border:1px solid #2f74e8}
+#hskapp input,#hskapp select{background:#0f141d;color:var(--ink);border:1px solid var(--line)}
+#hskapp .tin input{border:1px solid var(--line)}
+#hskapp .tstat b,#hskapp .vt .zh,#hskapp .fc .zh{color:#7cbcff}
+#hskapp .tq{color:#fff}
+#hskapp .vt .exr .zh{color:var(--ink)}
+#hskapp .t-new{background:#2a3446;color:#b7c2d6}
+#hskapp .bub .who{background:#22324d;color:#cfe2ff}
+#hskapp .nbar{background:var(--card)}
+#hskapp .npop{background:#1f2738;color:var(--ink)}
+#hskapp .modal .card{background:var(--card)}
+#hskapp .ncard{color:var(--ink)}
+#hskapp .nw .tk:hover,#hskapp .nw .tk.sel{background:#3d8bfd44}
+#hskapp .nw .np.now{background:#3d8bfd22}
 </style>
 
 <div class="hero"><span class="ribbon">HSK 3.0 · คำศัพท์ + ประโยคตัวอย่าง</span><h1>คลังภาษาจีน</h1>
