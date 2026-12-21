@@ -678,21 +678,23 @@ function dict(v){ var go=function(){
   DC.src==='talk'?loadTalk(go):go() }
 // ---------- อ่านเรื่องน่ารู้ (แบบ Todaii) ----------
 var NW={lv:null,tp:'',cur:null,py:true,th:false,pi:0,play:false,rep:false};
-function loadNews(cb){ if(window.HSK_NEWS) return cb(); var s=document.createElement('script'); s.src=DATA_BASE+'news.js?v=1'; s.onload=cb; document.head.appendChild(s) }
+function ldJs(f,cb){ var s=document.createElement('script'); s.src=DATA_BASE+f+'?v=2'; s.onload=cb; s.onerror=cb; document.head.appendChild(s) }
+function loadNews(lv,cb){ var go=function(){ (window.HSK_NB&&HSK_NB[lv])?cb():ldJs('news'+lv+'.js',cb) }; window.HSK_NEWSMETA?go():ldJs('news.js',go) }
+function nArt(id){ return HSK_NB[Math.floor(id/1000)].a[id%1000] }
 function nRead(){ try{ return JSON.parse(LS.getItem('hsk_nread'))||[] }catch(e){ return [] } }
 function nRuby(T){ return T.map(function(t,i){ return t[1]?'<ruby class="tk" data-k="'+i+'">'+esc(t[0])+'<rt>'+esc(t[1])+'</rt></ruby>':esc(t[0]) }).join('') }
 function nTxt(T){ return T.map(function(t){return t[0]}).join('') }
-function news(v){ loadNews(function(){ NW.cur===null?newsList(v):newsRead(v) }) }
-function newsList(v){ if(NW.lv===null) NW.lv=level; var A=HSK_NEWS, RD=nRead(), tps=[]; A.forEach(function(a){ if(tps.indexOf(a.tp)<0) tps.push(a.tp) });
-  var L=A.map(function(a,i){return [a,i]}).filter(function(x){return x[0].lv===NW.lv&&(!NW.tp||x[0].tp===NW.tp)});
+function news(v){ if(NW.lv===null) NW.lv=level; loadNews(NW.cur===null?NW.lv:Math.floor(NW.cur/1000),function(){ NW.cur===null?newsList(v):newsRead(v) }) }
+function newsList(v){ if(!window.HSK_NB||!HSK_NB[NW.lv]) return loadNews(NW.lv,function(){ newsList(v) }); var A=HSK_NB[NW.lv].a, M=HSK_NEWSMETA, RD=nRead(), tps=M.tp;
+  var L=A.map(function(a,i){return [a,NW.lv*1000+i]}).filter(function(x){return !NW.tp||x[0].tp===NW.tp});
   v.innerHTML='<div class="card"><b>📰 อ่านเรื่องน่ารู้</b> <span class="muted">บทความสั้นแยกตามระดับ · มีพินอินบนตัวอักษร เสียงอ่าน และแตะคำเพื่อดูความหมาย</span>'+
-   '<div class="seg" style="margin-top:8px">'+[1,2,3,4,5,6].map(function(l){ var n=A.filter(function(a){return a.lv===l}).length; return '<button class="btn'+(NW.lv===l?' on':'')+'" data-lv="'+l+'">HSK '+l+' ('+n+')</button>'}).join('')+'</div>'+
+   '<div class="seg" style="margin-top:8px">'+[1,2,3,4,5,6].map(function(l){ var n=M.n[l-1]; return '<button class="btn'+(NW.lv===l?' on':'')+'" data-lv="'+l+'">HSK '+l+' ('+n+')</button>'}).join('')+'</div>'+
    '<div class="row" style="margin-top:6px"><span class="muted">หัวข้อ:</span><select id="ntp"><option value="">ทั้งหมด</option>'+tps.map(function(t){return '<option'+(t===NW.tp?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div></div>'+
    '<div class="card nw" style="padding:0">'+(L.length?L.map(function(x){ var a=x[0]; return '<button class="ncard" data-ni="'+x[1]+'"><div class="nt">'+nRuby(a.t).replace(/ class="tk" data-k="\d+"/g,'')+'</div><div class="muted">'+esc(a.th)+'</div><div class="muted" style="font-size:12px;margin-top:4px">「'+esc(a.tp)+'」 · '+a.p.length+' ย่อหน้า'+(RD.indexOf(x[1])>=0?' · <span style="color:var(--green)">✓ อ่านแล้ว</span>':'')+'</div></button>'}).join(''):'<p class="center muted" style="padding:20px">ยังไม่มีบทความในหัวข้อนี้</p>')+'</div>';
   $('ntp').onchange=function(){ NW.tp=this.value; newsList(v) };
   v.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; if(b.dataset.lv){ NW.lv=+b.dataset.lv; return newsList(v) } if(b.dataset.ni){ NW.cur=+b.dataset.ni; NW.pi=0; NW.play=false; window.scrollTo(0,0); newsRead(v) } } }
-function nLook(h){ var N=window.HSK_NDICT||{}; if(N[h]) return {p:N[h][0],t:N[h][1],lv:N[h][2]}; var r=null; Object.keys(window.HSK_DATA||{}).forEach(function(l){ if(r) return; (HSK_DATA[l]||[]).forEach(function(w){ if(!r&&w[0]===h) r={p:w[1],t:w[2],lv:l} }) }); return r }
-function newsRead(v){ var a=HSK_NEWS[NW.cur], RD=nRead();
+function nLook(h){ var N=(window.HSK_NB&&HSK_NB[NW.cur===null?NW.lv:Math.floor(NW.cur/1000)]||{}).d||{}; if(N[h]) return {p:N[h][0],t:N[h][1],lv:N[h][2]}; var r=null; Object.keys(window.HSK_DATA||{}).forEach(function(l){ if(r) return; (HSK_DATA[l]||[]).forEach(function(w){ if(!r&&w[0]===h) r={p:w[1],t:w[2],lv:l} }) }); return r }
+function newsRead(v){ var a=nArt(NW.cur); a.lv=Math.floor(NW.cur/1000); var RD=nRead();
   if(RD.indexOf(NW.cur)<0){ RD.push(NW.cur); LS.setItem('hsk_nread',JSON.stringify(RD)) }
   v.innerHTML='<div class="card nw'+(NW.py?'':' nopy')+'"><div class="row" style="justify-content:space-between"><button class="btn" data-lback="1">← รายการบทความ</button><span class="muted">HSK '+a.lv+' · 「'+esc(a.tp)+'」</span></div>'+
    '<h2 style="font-size:24px;line-height:2.2;margin:10px 0 0" data-pp="-1">'+nRuby(a.t)+'</h2><div class="muted" style="margin-bottom:10px">'+esc(a.th)+'</div>'+
