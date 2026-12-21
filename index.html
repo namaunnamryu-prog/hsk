@@ -600,7 +600,7 @@ function talkList(v){ var S=HSK_TALK.scenes, h='<div class="card"><b>💬 ฝึ
     h+='<div class="card"><b>HSK '+lv+'</b><div class="row" style="margin-top:6px">'+L.map(function(a){return '<button class="btn" data-sc="'+a[1]+'">'+esc(a[0].t)+'</button>'}).join('')+'</div></div>' });
   v.innerHTML=h; v.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; if(b.dataset.go){ tab=b.dataset.go; return render() } if(b.dataset.sc){ TK.sc=+b.dataset.sc; TK.step=0; TK.rev=false; talkScene(v) } } }
 function talkScene(v){ var S=HSK_TALK.scenes[TK.sc], L=S.l, me=TK.mode==='all'?null:TK.mode;
-  var head='<div class="card"><div class="row" style="justify-content:space-between"><button class="btn" data-back="1">← รายการบทสนทนา</button><b>'+esc(S.t)+' <span class="muted">HSK '+S.lv+'</span></b></div>'+
+  var head='<div class="card"><div class="row" style="justify-content:space-between"><button class="btn" data-lback="1">← รายการบทสนทนา</button><b>'+esc(S.t)+' <span class="muted">HSK '+S.lv+'</span></b></div>'+
    '<div class="seg" style="margin-top:8px">'+[['all','👀 ดูทั้งบท'],['A','🎭 ฉันเป็น A'],['B','🎭 ฉันเป็น B']].map(function(m){return '<button class="btn'+(TK.mode===m[0]?' on':'')+'" data-md="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div>'+
    (me?'':'<div class="row" style="margin-top:6px"><button class="btn pri" data-all="1">▶ เล่นทั้งบท</button><button class="btn'+(TK.py?' on':'')+'" data-tg="py">พินอิน</button><button class="btn'+(TK.th?' on':'')+'" data-tg="th">คำแปล</button></div>')+'</div>';
   var bub=function(x,i,o){ o=o||{}; return '<div class="bub '+x[0]+(o.now?' now':'')+'" id="bl'+i+'"><div class="who">'+x[0]+'</div><div class="tx">'+(o.hide?'<div class="muted">🗣️ ถึงตาคุณพูด — จะพูดว่า:</div><div><b>'+esc(x[3])+'</b></div>':'<div class="zh">'+esc(x[1])+' <button class="ib" data-say="'+esc(x[1])+'">🔊</button></div>'+(o.py?'<div class="muted">'+esc(x[2])+'</div>':'')+(o.th?'<div>'+esc(x[3])+'</div>':''))+'</div></div>' };
@@ -615,7 +615,7 @@ function talkScene(v){ var S=HSK_TALK.scenes[TK.sc], L=S.l, me=TK.mode==='all'?n
   if(me&&TK.step<L.length){ var c=L[TK.step]; if(c[0]!==me||TK.rev) speak(c[1]) }
   v.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
     if(d.say) return speak(d.say);
-    if(d.back){ TK.sc=null; speechSynthesis.cancel(); return talkList(v) }
+    if(d.lback){ TK.sc=null; speechSynthesis.cancel(); return talkList(v) }
     if(d.md){ TK.mode=d.md; TK.step=0; TK.rev=false; return talkScene(v) }
     if(d.tg){ TK[d.tg]=!TK[d.tg]; return talkScene(v) }
     if(d.rev){ TK.rev=true; return talkScene(v) }
@@ -694,7 +694,7 @@ function newsList(v){ if(NW.lv===null) NW.lv=level; var A=HSK_NEWS, RD=nRead(), 
 function nLook(h){ var N=window.HSK_NDICT||{}; if(N[h]) return {p:N[h][0],t:N[h][1],lv:N[h][2]}; var r=null; Object.keys(window.HSK_DATA||{}).forEach(function(l){ if(r) return; (HSK_DATA[l]||[]).forEach(function(w){ if(!r&&w[0]===h) r={p:w[1],t:w[2],lv:l} }) }); return r }
 function newsRead(v){ var a=HSK_NEWS[NW.cur], RD=nRead();
   if(RD.indexOf(NW.cur)<0){ RD.push(NW.cur); LS.setItem('hsk_nread',JSON.stringify(RD)) }
-  v.innerHTML='<div class="card nw'+(NW.py?'':' nopy')+'"><div class="row" style="justify-content:space-between"><button class="btn" data-back="1">← รายการบทความ</button><span class="muted">HSK '+a.lv+' · 「'+esc(a.tp)+'」</span></div>'+
+  v.innerHTML='<div class="card nw'+(NW.py?'':' nopy')+'"><div class="row" style="justify-content:space-between"><button class="btn" data-lback="1">← รายการบทความ</button><span class="muted">HSK '+a.lv+' · 「'+esc(a.tp)+'」</span></div>'+
    '<h2 style="font-size:24px;line-height:2.2;margin:10px 0 0" data-pp="-1">'+nRuby(a.t)+'</h2><div class="muted" style="margin-bottom:10px">'+esc(a.th)+'</div>'+
    a.p.map(function(p,i){ return '<div class="np'+(NW.play&&NW.pi===i?' now':'')+'" id="np'+i+'" data-pp="'+i+'">'+nRuby(p[0])+'</div>'+(NW.th?'<div class="nth">'+esc(p[1])+'</div>':'') }).join('')+
    '<p class="muted center" style="font-size:13px">แตะคำเพื่อดูความหมาย · แตะ ▶ ข้างล่างเพื่อฟังทั้งบท</p>'+
@@ -714,7 +714,7 @@ function newsRead(v){ var a=HSK_NEWS[NW.cur], RD=nRead();
     if(d.cl){ $('npop').innerHTML=''; return }
     if(d.say) return speak(d.say);
     if(d.nsv){ var on=tyGet('saved').indexOf(d.nsv)<0; tyToggle('saved',d.nsv,on); b.classList.toggle('on',on); b.textContent=on?'♥ บันทึกแล้ว':'♡ บันทึกคำนี้'; return }
-    if(d.back){ stop(); NW.cur=null; return newsList(v) }
+    if(d.lback){ stop(); NW.cur=null; window.scrollTo(0,0); return newsList(v) }
     if(d.tg){ NW[d.tg]=!NW[d.tg]; var pl=NW.play; NW.play=false; newsRead(v); NW.play=pl; return mark() }
     if(d.rp){ NW.rep=!NW.rep; b.classList.toggle('on',NW.rep); return }
     if(d.pl){ if(NW.play){ stop(); NW.tok++; return mark() } return playFrom(NW.pi) }
