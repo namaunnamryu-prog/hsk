@@ -164,19 +164,21 @@ var FB='https://firestore.googleapis.com/v1/projects/hsk-namaun/databases/(defau
 var SYNC={timer:null,applying:false,state:''};
 function syncSnap(){ var o={}; LS.keys().forEach(function(k){ if(k.indexOf('hsk_')===0&&k!=='hsk_pinh'&&k!=='hsk_t') o[k]=LS.getItem(k) }); return o }
 function syncMsg(t){ SYNC.state=t; var e=document.getElementById('hsk-sync'); if(e) e.textContent=t }
-function syncDirty(){ LS.setItem('hsk_t',String(Date.now())); if(!LS.getItem('hsk_pinh')) return; clearTimeout(SYNC.timer); syncMsg('⏳ รอบันทึก…'); SYNC.timer=setTimeout(syncPush,2500) }
-function syncPush(){ var h=LS.getItem('hsk_pinh'); if(!h) return;
+function syncDirty(){ LS.setItem('hsk_t',String(Date.now())); if(!LS.getItem('hsk_pinh')) return; clearTimeout(SYNC.timer); syncMsg('⏳ รอบันทึก…'); SYNC.timer=setTimeout(syncPush,1000) }
+function syncFlush(){ if(SYNC.timer) syncPush(true) }
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') syncFlush() }); window.addEventListener('pagehide',syncFlush);
+function syncPush(ka){ var h=LS.getItem('hsk_pinh'); if(!h) return; clearTimeout(SYNC.timer); SYNC.timer=null;
   var body={fields:{d:{stringValue:JSON.stringify(syncSnap())},t:{integerValue:String(+LS.getItem('hsk_t')||Date.now())}}};
-  fetch(FB+h+'?key='+FBKEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  fetch(FB+h+'?key='+FBKEY,{method:'PATCH',keepalive:!!ka,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
    .then(function(r){ syncMsg(r.ok?'☁️ บันทึกขึ้นคลาวด์แล้ว':'⚠️ บันทึกไม่สำเร็จ ('+r.status+')') }).catch(function(){ syncMsg('⚠️ ออฟไลน์ — จะบันทึกครั้งหน้า') });
 }
 function syncPull(cb,forceRemote){ var h=LS.getItem('hsk_pinh'); if(!h) return cb&&cb();
   syncMsg('⏳ กำลังโหลดจากคลาวด์…');
   fetch(FB+h+'?key='+FBKEY).then(function(r){ return r.status===404?null:r.ok?r.json():Promise.reject(r.status) }).then(function(doc){
     var rt=doc?+doc.fields.t.integerValue:0, lt=+LS.getItem('hsk_t')||0;
-    if(doc && (forceRemote||rt>lt)){ var o=JSON.parse(doc.fields.d.stringValue); SYNC.applying=true;
+    if(doc && (rt>lt||(forceRemote&&!lt))){ var o=JSON.parse(doc.fields.d.stringValue); SYNC.applying=true;
       Object.keys(o).forEach(function(k){ LS.setItem(k,o[k]) }); LS.setItem('hsk_t',String(rt)); SYNC.applying=false;
-      try{ srs=JSON.parse(LS.getItem(KEY))||{} }catch(e){ srs={} } syncMsg('☁️ ซิงก์แล้ว'); return cb&&cb(true) }
+      try{ srs=JSON.parse(LS.getItem(KEY))||{} }catch(e){ srs={} } if(typeof QZ!=='undefined'){ QZ.list=null; QZ.lv=null } syncMsg('☁️ ซิงก์แล้ว'); return cb&&cb(true) }
     else if(!doc || lt>rt){ syncPush() } else syncMsg('☁️ ซิงก์แล้ว');
     cb&&cb(false) }).catch(function(e){ syncMsg('⚠️ ต่อคลาวด์ไม่ได้ ('+e+')'); cb&&cb() });
 }
@@ -689,7 +691,7 @@ function settings(v){
 
 $('hsk-view').addEventListener('click',function(e){ if(e.target.dataset.back){ e.stopImmediatePropagation(); try{speechSynthesis.cancel()}catch(x){} tab='games'; render() } },true);
 $('hsk-pin').onclick=function(){ if(LS.getItem('hsk_pinh')&&confirm('ออกจาก PIN นี้ในเครื่องนี้? (ข้อมูลบนคลาวด์ยังอยู่)')){ localStorage.removeItem('hsk_pinh'); syncMsg('') } pinBox() };
-window.addEventListener('focus',function(){ if(LS.getItem('hsk_pinh')) syncPull(function(ch){ if(ch&&words.length) render() }) });
+window.addEventListener('focus',function(){ if(LS.getItem('hsk_pinh')&&!SYNC.timer) syncPull(function(ch){ if(ch&&words.length) render() }) });
 if(LS.getItem('hsk_pinh')) syncPull(function(){ loadLevel(render) }); else { loadLevel(render); if(!sessionStorage.getItem('hsk_skip')) pinBox() }
 })();
 </script>
