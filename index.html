@@ -635,19 +635,24 @@ function lsn(v){ loadTalk(function(){ var P=lsnPairs();
     if(d.o&&Q.pick) return speak(Q.o[+d.o-1][1]);
     if(d.nx){ LN.q=null; lsn(v) } } }) }
 // ---------- ฟังแล้วเขียน (Dictation) ----------
+function dSeg(){ return '<div class="seg" style="margin-top:8px">'+[['word','ประโยคจากคำศัพท์ HSK '+level],['talk','ประโยคจากบทสนทนา'],['saved','♡ ที่บันทึกไว้ ('+dSv().length+')']].map(function(x){return '<button class="btn'+(DC.src===x[0]?' on':'')+'" data-src="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>' }
 var DC={src:'word',cur:null,ok:0,n:0,done:false,in:''};
 function dNormH(t){ return t.replace(/[^\u4e00-\u9fff]/g,'') }
 function dNormP(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/u:/g,'v').replace(/[^a-z]/g,'') }
 function dOk(u,c){ return /[\u4e00-\u9fff]/.test(u)?dNormH(u)===dNormH(c[0]):(!!u&&dNormP(u)===dNormP(c[1])) }
+function dSv(){ try{ return JSON.parse(LS.getItem('hsk_dsaved'))||[] }catch(e){ return [] } }
+function dSvHas(c){ return dSv().some(function(x){return x[0]===c[0]}) }
+function dSvTog(c){ var A=dSv(), i=-1; A.forEach(function(x,k){ if(x[0]===c[0]) i=k }); if(i>=0) A.splice(i,1); else A.push(c); LS.setItem('hsk_dsaved',JSON.stringify(A)) }
 function dict(v){ var go=function(){
-  if(!DC.cur){ var pool=DC.src==='talk'?[].concat.apply([],HSK_TALK.scenes.map(function(S){return S.l.map(function(l){return [l[1],l[2],l[3]]})})):[].concat.apply([],words.map(function(w){return (w.s||[]).slice(0,5)}));
+  if(DC.src==='saved'&&!DC.cur&&!dSv().length){ v.innerHTML='<div class="card"><b>✍️ ฟังแล้วเขียน</b>'+dSeg()+'<p class="center muted" style="margin:20px 0">ยังไม่มีประโยคที่บันทึก — กด ♡ บันทึกประโยคนี้ ตอนเจอประโยคที่ฟังไม่ออก</p></div>'; v.onclick=function(e){ var b=e.target.closest('[data-src]'); if(b){ DC.src=b.dataset.src; DC.cur=null; dict(v) } }; return }
+  if(!DC.cur){ var pool=DC.src==='saved'?dSv().slice():DC.src==='talk'?[].concat.apply([],HSK_TALK.scenes.map(function(S){return S.l.map(function(l){return [l[1],l[2],l[3]]})})):[].concat.apply([],words.map(function(w){return (w.s||[]).slice(0,5)}));
     pool=pool.filter(function(x){return x&&x[0]&&x[0].length<=(DC.src==='word'?18:30)}); DC.cur=pool[Math.random()*pool.length|0]; DC.done=false; DC.in=''; speak(DC.cur[0]) }
   var c=DC.cur, res='';
   if(DC.done){ var u=DC.in, isH=/[\u4e00-\u9fff]/.test(u), ok=dOk(u,c), diff='';
     if(isH){ var A=dNormH(c[0]), B=dNormH(u); for(var i=0;i<A.length;i++) diff+='<span style="'+(B[i]===A[i]?'color:var(--green)':'color:var(--bad);text-decoration:underline')+'">'+A[i]+'</span>' }
     res='<div class="sent"><div style="font-size:22px">'+(ok?'✅ ถูกต้อง!':'❌ ยังไม่ตรง')+'</div><div class="muted">คุณพิมพ์: '+esc(u||'(ว่าง)')+'</div>'+(isH&&!ok?'<div class="zh" style="font-size:22px">'+diff+' <span class="muted" style="font-size:13px">(สีแดง = ตัวที่ผิด/ขาด)</span></div>':'')+'<div class="zh" style="font-size:22px">'+esc(c[0])+'</div><div class="muted">'+esc(c[1])+'</div><div>'+esc(c[2])+'</div></div><div class="center"><button class="btn pri" data-nx="1">ข้อต่อไป ▶</button></div>' }
   v.innerHTML='<div class="card"><b>✍️ ฟังแล้วเขียน</b> <span class="muted">ฟังแล้วพิมพ์ตาม — พิมพ์ตัวจีน หรือพินอินไม่ต้องใส่วรรณยุกต์ก็ได้ · ถูก '+DC.ok+' / '+DC.n+'</span>'+
-   '<div class="seg" style="margin-top:8px"><button class="btn'+(DC.src==='word'?' on':'')+'" data-src="word">ประโยคจากคำศัพท์ HSK '+level+'</button><button class="btn'+(DC.src==='talk'?' on':'')+'" data-src="talk">ประโยคจากบทสนทนา</button></div>'+
+   dSeg()+'<div class="center" style="margin-top:8px"><button class="ib'+(dSvHas(c)?' on':'')+'" data-dsv="1">'+(dSvHas(c)?'♥ บันทึกแล้ว (กดเพื่อเอาออก)':'♡ บันทึกประโยคนี้ไว้ทวน')+'</button></div>'+
    '<div class="center" style="margin:14px 0"><button class="btn pri" data-say="1" style="font-size:20px">🔊 ฟัง</button> <button class="btn" data-slow="1">🐢 ฟังช้า</button> '+(DC.done?'':'<button class="btn" data-hint="1">💡 ดูคำแปล</button>')+'</div><div id="dhint" class="center muted"></div>'+
    (DC.done?'':'<div class="row"><input id="din" style="flex:1;font-size:18px;padding:8px" placeholder="พิมพ์สิ่งที่ได้ยิน…" autocomplete="off"><button class="btn pri" data-chk="1">ตรวจ</button></div><div class="center" style="margin-top:6px"><button class="btn" data-skip="1">ข้าม / ดูเฉลย</button></div>')+res+'</div>';
   var I=$('din'); if(I){ I.onkeydown=function(e){ if(e.key==='Enter') chk() } }
@@ -656,6 +661,7 @@ function dict(v){ var go=function(){
     if(d.say) return speak(c[0]);
     if(d.slow) return speak(c[0],null,.55);
     if(d.hint){ $('dhint').textContent=c[2]; return }
+    if(d.dsv){ var keep=($('din')||{}).value; dSvTog(c); dict(v); if(keep&&$('din')) $('din').value=keep; return }
     if(d.chk) return chk();
     if(d.skip){ DC.in=''; DC.done=true; DC.n++; return dict(v) }
     if(d.src){ DC.src=d.src; DC.cur=null; return dict(v) }
