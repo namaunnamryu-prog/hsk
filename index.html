@@ -53,7 +53,7 @@
 #hskapp .sent .p{color:var(--mute);font-size:13px}
 #hskapp .spk{border:0;background:none;cursor:pointer;font-size:18px;padding:0 4px}
 #hskapp .opts{display:grid;gap:8px;margin-top:12px}
-#hskapp .opt{font:inherit;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:17px}
+#hskapp .opt{font:inherit;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:17px}
 #hskapp .opt.ok{background:var(--greensoft);border-color:var(--green)}
 #hskapp .opt.bad{background:var(--badsoft);border-color:var(--bad)}
 #hskapp .match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -202,7 +202,7 @@ html,body{background:#11161f}
 // ที่อยู่ไฟล์คำศัพท์ — ตอนขึ้น Blogger จะเปลี่ยนเป็นลิงก์ jsDelivr
 var DATA_BASE = '';
 var LEVELS = [1,2,3,4,5,6,7]; // 7 = ระดับ 7-9
-var READY = {1:true,2:true,3:true,4:true,5:true};
+var READY = {1:true,2:true,3:true,4:true,5:true,6:true};
 var DAY = 864e5, KEY='hsk_srs_v1';
 var $ = function(id){return document.getElementById(id)};
 var MEM={}, HASLS=true; try{ localStorage.getItem('x') }catch(e){ HASLS=false }
@@ -509,9 +509,10 @@ function mList(v){ var P=poolWords(), M=mGet(), done=P.filter(function(w){return
    '<div class="card"><b>✅ เล่นแล้ว ('+done.length+')</b><div class="zh">'+done.map(chip).join('')+'</div></div>';
   v.onclick=function(e){ var d=e.target.dataset; if(d.gm) launch('match'); if(d.bk){ tab='games'; render() } if(d.rs&&confirm('ล้างประวัติคำที่เล่นแล้วของระดับนี้?')){ LS.removeItem('hsk_mplayed_'+level); mList(v) } };
 }
-function endGame(score,total,again){
+function mLeft(){ var M=mGet(); return poolWords().filter(function(w){return M.indexOf(w.h)<0}).length }
+function endGame(score,total,again,info,label){
   var v=$('hsk-view');
-  v.innerHTML='<div class="card center"><div class="big">'+(score===total?'🏆':'👍')+'</div><p style="font-size:20px">ได้ '+score+' / '+total+'</p><div class="row" style="justify-content:center"><button class="btn pri" id="ag">เล่นอีกรอบ</button><button class="btn" id="bk">กลับหน้าเกม</button></div></div>';
+  v.innerHTML='<div class="card center"><div class="big">'+(score===total?'🏆':'👍')+'</div><p style="font-size:20px">ได้ '+score+' / '+total+'</p>'+(info||'')+'<div class="row" style="justify-content:center"><button class="btn pri" id="ag">'+(label||'เล่นอีกรอบ')+'</button><button class="btn" id="bk">กลับหน้าเกม</button></div></div>';
   v.onclick=null; $('ag').onclick=again; $('bk').onclick=function(){ tab='games'; render() };
 }
 function distract(w,n,field){ // ช้อยส์หลอกจากระดับเดียวกัน ไม่ซ้ำความหมาย
@@ -520,16 +521,20 @@ function distract(w,n,field){ // ช้อยส์หลอกจากระ�
 }
 // เกม 1: จับคู่
 function gMatch(){
-  var v=$('hsk-view'), M0=mGet(), P0=poolWords(), set=shuffle(P0.filter(function(w){return M0.indexOf(w.h)<0})).concat(shuffle(P0.filter(function(w){return M0.indexOf(w.h)>=0}))).slice(0,10), L=shuffle(set), R=shuffle(set), sel=null, left=set.length, miss={}, t0=Date.now();
-  v.innerHTML='<div class="card"><p class="muted">แตะคำจีน แล้วแตะความหมายที่ตรงกัน</p><div class="match"><div class="opts" id="ml">'+
+  var v=$('hsk-view'), M0=mGet(), P0=poolWords(), set=shuffle(P0.filter(function(w){return M0.indexOf(w.h)<0})).concat(shuffle(P0.filter(function(w){return M0.indexOf(w.h)>=0}))).slice(0,10), L=shuffle(set), R=shuffle(set), sel=null, left=set.length, miss={}, all=P0.length;
+  function prog(){ var M=mGet(), n=P0.filter(function(w){return M.indexOf(w.h)<0}).length;
+    $('mp').innerHTML='<div class="row" style="justify-content:space-between"><b style="font-size:18px">'+(n?'เหลืออีก '+n+' คำ':'🎉 เล่นครบทุกคำแล้ว')+'</b><span class="muted">รอบนี้ '+(set.length-left)+' / '+set.length+' คู่</span></div><div class="bar" style="margin:6px 0;height:10px"><i style="width:'+((all-n)/all*100)+'%;background:var(--green)"></i></div><div class="muted">เล่นแล้ว '+(all-n)+' จาก '+all+' คำ'+(n?' · อีกประมาณ '+Math.ceil(n/10)+' รอบ':' · กำลังเล่นทวน')+'</div>' }
+  v.innerHTML='<div class="card"><div id="mp"></div><p class="muted">แตะคำจีน แล้วแตะความหมายที่ตรงกัน</p><div class="match"><div class="opts" id="ml">'+
    L.map(function(w){return '<button class="opt zh" data-s="L" data-h="'+esc(w.h)+'">'+esc(w.h)+'</button>'}).join('')+'</div><div class="opts" id="mr">'+
    R.map(function(w){return '<button class="opt" data-s="R" data-h="'+esc(w.h)+'">'+esc(w.t)+'</button>'}).join('')+'</div></div></div><div class="center" style="margin-top:4px"><button class="btn" data-back="1">← ย้อนกลับหน้าเกม</button></div>';
+  prog();
   v.onclick=function(e){ var b=e.target.closest('.opt'); if(!b||b.classList.contains('gone')) return;
     if(b.dataset.s==='L') speak(b.dataset.h);
     if(!sel||sel.dataset.s===b.dataset.s){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return }
     if(sel.dataset.h===b.dataset.h){ [sel,b].forEach(function(x){x.classList.add('gone')}); left--;
-      if(left===0){ var M=mGet(); set.forEach(function(w){ if(M.indexOf(w.h)<0) M.push(w.h) }); LS.setItem('hsk_mplayed_'+level,JSON.stringify(M)); var sc=0; set.forEach(function(w){ if(miss[w.h]) grade(w,0); else { grade(w,2); sc++ } });
-        setTimeout(function(){ endGame(sc,set.length,gMatch) },300) } }
+      var M=mGet(); if(M.indexOf(b.dataset.h)<0){ M.push(b.dataset.h); LS.setItem('hsk_mplayed_'+level,JSON.stringify(M)) } prog();
+      if(left===0){ var sc=0; set.forEach(function(w){ if(miss[w.h]) grade(w,0); else { grade(w,2); sc++ } });
+        setTimeout(function(){ var n=mLeft(); endGame(sc,set.length,function(){launch('match')},'<p style="font-size:18px"><b>'+(n?'เหลืออีก '+n+' คำ':'🎉 เล่นครบทุกคำแล้ว')+'</b></p>',n?'เล่นต่อ':'เล่นทวนอีกรอบ') },300) } }
     else { var h=(sel.dataset.s==='L'?sel:b).dataset.h; miss[h]=1; [sel,b].forEach(function(x){x.classList.add('bad'); setTimeout(function(){x.classList.remove('bad')},400)}); sel.classList.remove('sel') }
     sel=null; };
 }
@@ -722,7 +727,7 @@ function dict(v){ var go=function(){
   DC.src==='talk'?loadTalk(go):go() }
 // ---------- อ่านเรื่องน่ารู้ (แบบ Todaii) ----------
 var NW={lv:null,tp:'',cur:null,py:true,th:false,pi:0,play:false,rep:false};
-function ldJs(f,cb){ var s=document.createElement('script'); s.src=DATA_BASE+f+'?v=2'; s.onload=cb; s.onerror=cb; document.head.appendChild(s) }
+function ldJs(f,cb){ var s=document.createElement('script'); s.src=DATA_BASE+f+'?v=3'; s.onload=cb; s.onerror=cb; document.head.appendChild(s) }
 function loadNews(lv,cb){ var go=function(){ (window.HSK_NB&&HSK_NB[lv])?cb():ldJs('news'+lv+'.js',cb) }; window.HSK_NEWSMETA?go():ldJs('news.js',go) }
 function nArt(id){ return HSK_NB[Math.floor(id/1000)].a[id%1000] }
 function nRead(){ try{ return JSON.parse(LS.getItem('hsk_nread'))||[] }catch(e){ return [] } }
