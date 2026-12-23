@@ -9,6 +9,7 @@
 <body>
 <!-- ===== เริ่มส่วนที่จะวางใน Blogger ===== -->
 <div id="hskapp">
+<script>try{ if(localStorage.getItem('hsktheme')==='dark'){ document.getElementById('hskapp').className='dark'; document.documentElement.classList.add('hskdark') } }catch(e){}</script>
 <style>
 #hskapp{--bg:#fdf6e9;--card:#fffdf8;--ink:#5a351c;--mute:#9a7a5f;--line:#efdcc0;--red:#e0832c;--redsoft:#fde9d4;--green:#3d8a3a;--greensoft:#e9f5e3;--amber:#c98a14;--ambersoft:#fdf1d8;--bad:#d2453b;--badsoft:#fde4e1;--pink:#fde8ef;--pinkink:#d9466f;
  font-family:'Kanit',sans-serif;font-weight:400;color:var(--ink);background:var(--bg);max-width:760px;margin:0 auto;padding:16px;border-radius:16px;box-sizing:border-box}
@@ -185,15 +186,15 @@ html,body{background:#11161f}
 #hskapp .nw .np.now{background:#3d8bfd22}
 
 /* ===== ปุ่มพินอิน / ภาษา / แถบหมวด / การ์ดคำ ===== */
-#hskapp .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#fff;color:#2a1a1c;border-radius:999px;padding:6px 14px 6px 7px;font-size:14px;font-weight:500;user-select:none}
+#hskapp .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px 6px 7px;font-size:14px;font-weight:500;user-select:none}
 #hskapp .switch input{position:absolute;opacity:0;width:1px;height:1px}
 #hskapp .switch .knob{width:36px;height:21px;border-radius:99px;background:#d9d2c8;position:relative;transition:background .2s}
-#hskapp .switch .knob:after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
+#hskapp .switch .knob:after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
 #hskapp .switch input:checked+.knob{background:#c96f45}
 #hskapp .switch input:checked+.knob:after{left:17px}
 #hskapp .switch input:focus-visible+.knob{outline:2px solid var(--red)}
-#hskapp .lang{display:inline-flex;background:#fff;border-radius:999px;padding:3px}
-#hskapp .lang button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#7a6a6c;border-radius:999px;padding:4px 13px;cursor:pointer}
+#hskapp .lang{display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
+#hskapp .lang button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mute);border-radius:999px;padding:4px 13px;cursor:pointer}
 #hskapp .lang button.on{background:#700b18;color:#fff}
 #hskapp .modebar{display:flex;gap:4px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:10px}
 #hskapp .modebar button{flex:1 0 auto;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;border-radius:12px;padding:8px 10px;cursor:pointer;white-space:nowrap}
@@ -202,7 +203,7 @@ html,body{background:#11161f}
 #hskapp .chips.many{max-height:132px;overflow-y:auto}
 @media(max-width:520px){#hskapp .modebar{display:grid;grid-template-columns:1fr 1fr}}
 #hskapp .chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;border-radius:999px;padding:5px 11px;cursor:pointer}
-#hskapp .chips button.on{background:#ffc94d;border-color:#ffc94d;color:#2a1a1c}
+#hskapp .chips button.on{background:#ffc94d;border-color:#ffc94d;color:var(--ink)}
 #hskapp .chips small{opacity:.65}
 #hskapp .xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
 #hskapp .xc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left}
@@ -222,47 +223,47 @@ html,body{background:#11161f}
 #hskapp .fcard{position:absolute;inset:0;cursor:pointer;touch-action:pan-y;perspective:1200px;user-select:none;-webkit-user-select:none;transition:transform .25s,opacity .25s}
 #hskapp .finner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s}
 #hskapp .fcard.flip .finner{transform:rotateY(180deg)}
-#hskapp .fside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;color:#2a1a1c;border-radius:24px;box-shadow:0 8px 22px rgba(0,0,0,.3);padding:12px;display:flex;flex-direction:column}
+#hskapp .fside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 8px 22px rgba(0,0,0,.3);padding:12px;display:flex;flex-direction:column}
 #hskapp .fside:before{content:'';position:absolute;inset:8px;border:2px solid #ffc94d;border-radius:18px;pointer-events:none}
 #hskapp .fback{transform:rotateY(180deg)}
-#hskapp .ftag{font-size:12px;color:#8a7a7c;padding:4px 8px 0}
+#hskapp .ftag{font-size:12px;color:var(--mute);padding:4px 8px 0}
 #hskapp .fmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:0 8px}
 #hskapp .fmid .zh{font-size:60px;font-weight:700;line-height:1.2}
 #hskapp .fside .py{color:#8a5a3c;font-size:19px}
-#hskapp .fhint{text-align:center;font-size:12px;color:#8a7a7c;padding-bottom:6px}
+#hskapp .fhint{text-align:center;font-size:12px;color:var(--mute);padding-bottom:6px}
 #hskapp .fhead{text-align:center;padding:2px 8px 6px}
 #hskapp .fhead .zh{font-size:34px;font-weight:700}
 #hskapp .fex{flex:1;overflow-y:auto;margin:0 6px 6px;text-align:left}
 #hskapp .fex .sent{border-top:1px dashed #e6d8c4;font-size:14px}
 #hskapp .fex .sent .zh{font-size:18px}
 #hskapp .fex .sent .p{color:#8a5a3c}
-#hskapp .stamp{position:absolute;top:22px;z-index:3;border:3px solid;border-radius:10px;padding:2px 10px;font-weight:700;background:#fff;opacity:0;pointer-events:none}
+#hskapp .stamp{position:absolute;top:22px;z-index:3;border:3px solid;border-radius:10px;padding:2px 10px;font-weight:700;background:var(--card);opacity:0;pointer-events:none}
 #hskapp .stamp.yes{left:22px;color:#0d6b62;transform:rotate(-12deg)}#hskapp .stamp.no{right:22px;color:#b3202e;transform:rotate(12deg)}
 #hskapp .fbtns{display:flex;justify-content:center;gap:26px;margin-bottom:6px}
 #hskapp .fbtns div{text-align:center;font-size:12px;color:var(--mute)}
-#hskapp .fbtns button{display:block;width:60px;height:60px;border-radius:50%;font-size:24px;cursor:pointer;margin:0 auto 4px;border:2px solid #b3202e;background:#fff;color:#b3202e}
+#hskapp .fbtns button{display:block;width:60px;height:60px;border-radius:50%;font-size:24px;cursor:pointer;margin:0 auto 4px;border:2px solid #b3202e;background:var(--card);color:#b3202e}
 #hskapp .fbtns button.say{width:48px;height:48px;margin-top:6px;border:1px solid #d9d2c8;font-size:20px}
 #hskapp .fbtns button.yes{background:#0d6b62;border-color:#0d6b62;color:#fff}
 @media(prefers-reduced-motion:reduce){#hskapp .fcard,#hskapp .finner{transition:none}}
 
 /* ===== ธีมครีม-แดง ===== */
 html,body{background:#F6F5F2}
-#hskapp{--bg:#F6F5F2;--card:#fff;--ink:#2a1a1c;--mute:#7a6a6c;--muted:#7a6a6c;--line:#e7e1d8;--maroon:#700B18;--gold:#FECB5D;--apricot:#FFC679;--terra:#C86E42;--red:#700B18;--redsoft:#f7e6e4;--green:#3f8f5a;--greensoft:#e6f3ea;--amber:#b9791c;--ambersoft:#fdf0d2;--bad:#b3202e;--badsoft:#fbe4e4;--pink:#f7e6e4;--pinkink:#700B18;font-family:Montserrat,'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);border-radius:0}
-#hskapp h1,#hskapp .tq{color:var(--maroon)}
+#hskapp{--bg:#F6F5F2;--card:#fff;--mt:#700B18;--ink:#2a1a1c;--mute:#7a6a6c;--muted:#7a6a6c;--line:#e7e1d8;--maroon:#700B18;--gold:#FECB5D;--apricot:#FFC679;--terra:#C86E42;--red:#700B18;--redsoft:#f7e6e4;--green:#3f8f5a;--greensoft:#e6f3ea;--amber:#b9791c;--ambersoft:#fdf0d2;--bad:#b3202e;--badsoft:#fbe4e4;--pink:#f7e6e4;--pinkink:#700B18;font-family:Montserrat,'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);border-radius:0}
+#hskapp h1,#hskapp .tq{color:var(--mt)}
 #hskapp .hero{background:var(--maroon);box-shadow:none}
 #hskapp .hero h1{color:var(--gold)}#hskapp .hero .sub{color:var(--apricot)}
 #hskapp .hero:after{color:rgba(254,203,93,.18)}
 #hskapp .ribbon{background:rgba(255,255,255,.12);color:var(--gold);border-color:rgba(254,203,93,.45)}
-#hskapp input,#hskapp select{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-#hskapp .tstat b,#hskapp .vt .zh,#hskapp .fc .zh{color:var(--maroon)}
+#hskapp input,#hskapp select{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+#hskapp .tstat b,#hskapp .vt .zh,#hskapp .fc .zh{color:var(--mt)}
 #hskapp .vt .exr .zh{color:var(--ink)}
 #hskapp .nav button.on,#hskapp .btn.pri,#hskapp .seg button.on{background:var(--maroon);border-color:var(--maroon);color:var(--gold);box-shadow:none}
-#hskapp .t-new{background:#eee9e2;color:#7a6a6c}
-#hskapp .bub .who{background:#fdf0d2;color:var(--maroon)}
-#hskapp .npop{background:#fff;color:var(--ink)}
+#hskapp .t-new{background:var(--line);color:var(--mute)}
+#hskapp .bub .who{background:var(--ambersoft);color:var(--mt)}
+#hskapp .npop{background:var(--card);color:var(--ink)}
 #hskapp .nw .tk:hover,#hskapp .nw .tk.sel{background:#FECB5D55}
 #hskapp .nw .np.now{background:#FECB5D33}
-#hskapp .modes button:hover{color:var(--maroon)}
+#hskapp .modes button:hover{color:var(--mt)}
 #hskapp .modes i{box-shadow:0 4px 10px rgba(112,11,24,.18)}
 #hskapp .switch,#hskapp .lang{border:1.5px solid var(--line)}
 #hskapp .fstage .under{background:#efe9df;box-shadow:0 8px 22px rgba(42,26,28,.10)}
@@ -272,32 +273,64 @@ html,body{background:#F6F5F2}
 #hskapp .fex,#hskapp .fcard{touch-action:pan-y}
 /* การ์ดคำ */
 #hskapp .chips{gap:6px}
-#hskapp .chips button{border:1.5px solid var(--line);background:#fff;font-weight:600;padding:5px 11px}
-#hskapp .chips button.on{background:var(--gold);border-color:var(--gold);color:var(--maroon)}
-#hskapp .chips .zh{font-family:'Noto Serif SC',serif;color:var(--maroon);font-size:15px}
-#hskapp .intro{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:6px}
+#hskapp .chips button{border:1.5px solid var(--line);background:var(--card);font-weight:600;padding:5px 11px}
+#hskapp .chips button.on,#hskapp .chips button.on .zh{background:var(--gold);border-color:var(--gold);color:#700B18}
+#hskapp .chips .zh{font-family:'Noto Serif SC',serif;color:var(--mt);font-size:15px}
+#hskapp .intro{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:6px}
 #hskapp .ghead{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding:14px 0 8px;margin-bottom:12px}
 #hskapp .ghead .num{width:40px;height:40px;border-radius:50%;background:var(--maroon);color:var(--gold);border:2px solid var(--apricot);display:grid;place-items:center;flex:none}
-#hskapp .ghead b{font-size:18px;color:var(--maroon)}
+#hskapp .ghead b{font-size:18px;color:var(--mt)}
 #hskapp .ghead .cnt{margin-left:auto;color:var(--terra);font-weight:700;font-size:13px}
-#hskapp .xgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
-#hskapp .xc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
+#hskapp .xgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#hskapp .xc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
 #hskapp .xc .top{gap:4px}
 #hskapp .lv{font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
 #hskapp .l1{background:#3f8f5a}#hskapp .l2{background:#2f7f8f}#hskapp .l3{background:#3f63a8}#hskapp .l4{background:#7a4fa8}#hskapp .l5{background:#b04f86}#hskapp .l6{background:#c86e42}#hskapp .l7{background:#700B18}
-#hskapp .addc{border:1.5px solid var(--line);background:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700;color:var(--maroon);font-size:16px;line-height:1;padding:0}
-#hskapp .addc.in{background:var(--gold);border-color:var(--gold)}
+#hskapp .addc{border:1.5px solid var(--line);background:var(--card);border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700;color:var(--mt);font-size:16px;line-height:1;padding:0}
+#hskapp .addc.in{background:var(--gold);border-color:var(--gold);color:#700B18}
 #hskapp .xc .zh{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1.3;margin-top:4px}
 #hskapp .xc .zh mark{background:none;color:var(--terra)}
 #hskapp .xc .xp{color:var(--terra);font-weight:600;font-size:14px;text-align:left}
 #hskapp .xc .xm{font-size:14px;line-height:1.4}
 #hskapp .xc .bs{font-size:12px;color:var(--mute)}
-#hskapp .xc .bs b{font-family:'Noto Serif SC',serif;color:var(--maroon);font-size:15px}
+#hskapp .xc .bs b{font-family:'Noto Serif SC',serif;color:var(--mt);font-size:15px}
 #hskapp .cfoot{margin-top:auto;border-top:1.5px dashed var(--line);padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:4px}
 #hskapp .rbtn{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:4px 8px;font:inherit;font-size:12px;color:var(--mute);cursor:pointer;text-align:left}
-#hskapp .rbtn b{font-family:'Noto Serif SC',serif;color:var(--maroon);font-size:16px;margin-right:2px}
+#hskapp .rbtn b{font-family:'Noto Serif SC',serif;color:var(--mt);font-size:16px;margin-right:2px}
 #hskapp .tps{font-size:14px;white-space:nowrap;margin-left:auto}
-#hskapp .rgrid button{background:#fff}#hskapp .rgrid b{color:var(--maroon);font-family:'Noto Serif SC',serif}
+#hskapp .rgrid button{background:var(--card)}#hskapp .rgrid b{color:var(--mt);font-family:'Noto Serif SC',serif}
+#hskapp .addc svg{display:block;margin:auto}
+#hskapp .hrt{border:0;background:none;color:var(--mt);font-size:21px;line-height:1;padding:4px 2px;cursor:pointer;flex:none}
+#hskapp .hrt.in{color:var(--bad)}
+#hskapp .rbtn{min-width:0;overflow-wrap:anywhere}
+#hskapp .acts{display:flex;align-items:center;gap:2px;flex:none}
+#hskapp .xc .lv{padding:3px 8px;letter-spacing:.02em}
+#hskapp .xc.open{grid-column:1/-1}
+#hskapp .xex{border-top:1.5px dashed var(--line);margin-top:8px;cursor:default}
+#hskapp .xex .sent:first-child{border-top:0}
+#hskapp .xc .xex .sent .zh{font-family:'Noto Sans SC',sans-serif;font-size:19px;font-weight:400;margin:0}
+#hskapp .xc .tag{font-size:11px}
+#hskapp .kp .k2{cursor:pointer}
+#hskapp .kp .k2:after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--mute)}
+#hskapp .glist{display:grid;gap:10px}
+#hskapp .glist button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer}
+#hskapp .glist i{font-style:normal;font-size:26px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--ambersoft)}
+#hskapp .glist b{display:block;font-size:17px}
+#hskapp .glist small{color:var(--mute);font-size:13px}
+#hskapp .glist .n{margin-left:auto;color:var(--terra);font-weight:700;white-space:nowrap}
+#hskapp .gt{font-size:22px;color:var(--mt);margin:4px 0 12px;font-weight:700}
+/* ===== โหมดมืด ===== */
+html.hskdark,html.hskdark body{background:#171112}
+#hskapp.dark{color-scheme:dark;--bg:#171112;--card:#241a1c;--mt:#FECB5D;--ink:#f4ebe4;--mute:#b9a9a6;--muted:#b9a9a6;--line:#40302f;--terra:#EDA077;--red:#ff9c8c;--redsoft:#432224;--green:#74cf92;--greensoft:#1d3a28;--amber:#f3bd5e;--ambersoft:#3b2d18;--bad:#ff8f8f;--badsoft:#4a2024;--pink:#432224;--pinkink:#ffb3a7}
+#hskapp.dark .fstage .under{background:#33272a}
+#hskapp.dark .fside .p{color:var(--terra)}
+#hskapp.dark .bub .tx{background:#ffffff12}
+#hskapp.dark .bub.B .who{background:#432224}
+#hskapp.dark .opt{color:#6bb6ff;color:-apple-system-blue}
+#hskapp.dark .l7{background:#9a2437}
+#hskapp.dark .fbtns button:not(.yes):not(.say){border-color:#ff8f8f;color:#ff8f8f}
+#hskapp.dark .stamp.yes{color:#74cf92}#hskapp.dark .stamp.no{color:#ff8f8f}
+#hskapp.dark .kp>div:before,#hskapp.dark .modes i{box-shadow:none}
 </style>
 
 <div class="hero"><span class="ribbon">HSK 3.0 · คำศัพท์ + ประโยคตัวอย่าง</span><h1>คลังภาษาจีน</h1>
@@ -307,6 +340,7 @@ html,body{background:#F6F5F2}
  <select id="hsk-level"></select>
  <label class="switch"><input type="checkbox" id="hsk-py" role="switch"><span class="knob"></span>พินอิน</label>
  <span class="lang" id="hsk-lang" role="group" aria-label="ภาษาคำแปล"><button data-l="th">ไทย</button><button data-l="en">ENG</button></span>
+ <button class="btn" id="hsk-theme"></button>
  <button class="btn" id="hsk-pin">🔐 PIN</button> <span class="muted" id="hsk-sync"></span>
 </div>
 <div class="nav" id="hsk-nav"></div>
@@ -426,9 +460,24 @@ function loadRaw(cb){
   document.body.appendChild(s);
 }
 
+// ---------- โหมดมืด / สว่าง (จำแยกแต่ละเครื่อง ไม่ซิงก์) ----------
+function themeBtn(){ var d=APP.classList.contains('dark'), b=$('hsk-theme'); b.textContent=d?'☀️ สว่าง':'🌙 มืด'; b.setAttribute('aria-label',d?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด') }
+$('hsk-theme').onclick=function(){ var d=!APP.classList.contains('dark'); APP.classList.toggle('dark',d); document.documentElement.classList.toggle('hskdark',d); try{ localStorage.setItem('hsktheme',d?'dark':'light') }catch(e){} themeBtn() };
+themeBtn();
+
 // ---------- เมนู ----------
+var savedFrom='', PARENT={lsn:'listen',dict:'listen',news:'read',articles:'read',review:'rev',wrong:'rev',typing:'games'};
+var GROUP={listen:['🎧','การฟัง',[['lsn','🎧','ฟังแล้วตอบ','ฟังประโยค แล้วเลือกคำตอบที่เหมาะสม'],['dict','✍️','ฟังแล้วเขียน','ฟังแล้วพิมพ์ตามที่ได้ยิน']]],
+ read:['📖','การอ่าน',[['news','📰','อ่านเรื่องน่ารู้','เรื่องสั้นแยกตามหมวดและระดับ แตะคำเพื่อดูความหมาย'],['articles','📖','บทความ','บทความที่ใช้คำศัพท์ในระดับนี้']]],
+ rev:['⏰','ทวน',[['review','⏰','ทวนตามรอบ','คำที่ใกล้ลืมหรือถึงรอบทวน'],['wrong','🔁','ทบทวนคำผิด','คำที่ตอบผิดจากแบบทดสอบและเกม'],['saved','♡','ทวนคำที่บันทึกไว้','คำที่กดหัวใจเก็บไว้']]]};
+function parentOf(t){ return t==='saved'?savedFrom:PARENT[t]||'' }
+function groupPage(v){ var G=GROUP[tab], c=tab==='rev'?counts():null;
+  var n={review:c&&(c.due+c.forgot),wrong:tyGet('wrong').length,saved:tyGet('saved').length};
+  if(c) n.review=weakCount();
+  v.innerHTML='<div class="gt">'+G[0]+' '+G[1]+'</div><div class="glist">'+G[2].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i><span><b>'+m[2]+'</b><small>'+m[3]+'</small></span>'+(c?'<span class="n">'+n[m[0]]+' คำ</span>':'')+'</button>'}).join('')+'</div>';
+  v.onclick=function(e){ var b=e.target.closest('[data-go]'); if(b){ savedFrom=tab; tab=b.dataset.go; page=0; render() } } }
 var TABS=[['home','หน้าแรก'],['list','คำศัพท์ทั้งหมด'],['quiz','แบบทดสอบ'],['flash','แฟลชการ์ด'],['typing','พิมพ์คำศัพท์'],['wrong','ทบทวนคำผิด'],['saved','คำที่บันทึก'],['review','ทวนตามรอบ'],['games','เกม'],['articles','บทความ'],['settings','สำรองข้อมูล']];
-function nav(){ $('hsk-nav').innerHTML=(tab==='home'?'':'<button data-t="home" class="on">← หน้าแรก</button>')+'<label class="spd">🔊 ความเร็วเสียง <select id="spd">'+[[.6,'ช้ามาก'],[.75,'ช้า'],[.85,'ปกติ'],[1,'เร็ว'],[1.2,'เร็วมาก']].map(function(r){return '<option value="'+r[0]+'"'+(r[0]===RATE?' selected':'')+'>'+r[1]+' '+r[0]+'x</option>'}).join('')+'</select></label>';
+function nav(){ $('hsk-nav').innerHTML=(tab==='home'?'':(parentOf(tab)?'<button data-t="'+parentOf(tab)+'" class="on">← '+(GROUP[parentOf(tab)]?GROUP[parentOf(tab)][1]:'เกม')+'</button><button data-t="home">หน้าแรก</button>':'<button data-t="home" class="on">← หน้าแรก</button>'))+'<label class="spd">🔊 ความเร็วเสียง <select id="spd">'+[[.6,'ช้ามาก'],[.75,'ช้า'],[.85,'ปกติ'],[1,'เร็ว'],[1.2,'เร็วมาก']].map(function(r){return '<option value="'+r[0]+'"'+(r[0]===RATE?' selected':'')+'>'+r[1]+' '+r[0]+'x</option>'}).join('')+'</select></label>';
   $('spd').onchange=function(){ RATE=+this.value; localStorage.setItem('hsk_rate',RATE); speak('你好，这是现在的速度。') } }
 $('hsk-nav').onclick=function(e){ var t=e.target.dataset.t; if(t){ tab=t; render() } };
 $('hsk-level').innerHTML=LEVELS.map(function(l){return '<option value="'+l+'"'+(l===level?' selected':'')+'>HSK '+(l===7?'7–9':l)+(READY[l]?'':' (เร็วๆ นี้)')+'</option>'}).join('');
@@ -437,6 +486,8 @@ $('hsk-level').onchange=function(){ level=+this.value; TY.list=null; QZ.list=nul
 function render(){ nav(); langBar(); var v=$('hsk-view'); v.onclick=null;
   if(tab==='use'||tab==='root'||tab==='rad') return explore(v);
   if(tab==='talk'||tab==='rescue'||tab==='lsn'||tab==='news') return ({talk:talk,rescue:rescue,lsn:lsn,news:news})[tab](v);
+  if(GROUP[tab]) return groupPage(v);
+  if((tab==='list'||tab==='saved'||tab==='wrong')&&!window.HSK_IDX&&!idxFail){ v.innerHTML='<div class="card center muted">กำลังโหลด…</div>'; return loadIdx(render,function(){ idxFail=true; render() }) }
   if(!words.length){ v.innerHTML='<div class="card center muted">ระดับนี้ยังไม่มีคำศัพท์ — กำลังทยอยเพิ่ม</div>'; return }
   ({home:home,review:review,list:list,games:games,typing:typing,quiz:quizT,flash:flash,wrong:wrongT,saved:savedT,articles:articles,settings:settings,talk:talk,rescue:rescue,lsn:lsn,dict:dict,news:news})[tab](v);
 }
@@ -446,10 +497,10 @@ function counts(){ var c={new:0,learn:0,known:0,forgot:0,due:0}; words.forEach(f
 function home(v){
   var c=counts(), n=words.length, pct=function(x){return (x/n*100).toFixed(1)+'%'}, sv=tyGet('saved').length, wr=tyGet('wrong').length;
   v.innerHTML='<div class="kp"><div class="k1"><span>คำศัพท์ทั้งหมด</span><b>'+n+' คำ</b><span>HSK '+level+'</span></div>'+
-   '<div class="k2"><span>คำที่บันทึก</span><b>'+sv+' คำ</b><span>รายการที่บันทึกไว้</span></div>'+
+   '<div class="k2" data-go="saved" role="button" tabindex="0"><span>คำที่บันทึก</span><b>'+sv+' คำ</b><span>กดเพื่อดูคำที่บันทึกไว้</span></div>'+
    '<div class="k3"><span>เรียนแล้ว</span><b>'+(n-c.new)+' คำ</b><span>คำผิดรอทบทวน '+wr+'</span></div>'+
    '<div class="k4"><span>ความคืบหน้า</span><b>'+Math.round(c.known/n*100)+'%</b><div class="bar" style="margin-top:6px;height:10px;max-width:140px"><i style="width:'+pct(c.known)+';background:var(--green)"></i><i style="width:'+pct(c.learn)+';background:var(--amber)"></i><i style="width:'+pct(c.forgot)+';background:var(--bad)"></i></div></div></div>'+
-   '<div class="modes">'+[['list','📚','คำศัพท์ทั้งหมด'],['quiz','📝','ฝึกทำแบบทดสอบ'],['flash','🃏','แฟลชการ์ด'],['typing','⌨️','พิมพ์คำศัพท์'],['use','💼','การใช้งาน'],['root','🌳','รากคำ'],['rad','🧩','部首 รากอักษร'],['wrong','🔁','ทบทวนคำผิด ('+wr+')'],['saved','♡','คำที่บันทึก ('+sv+')'],['games','🎮','เกม'],['talk','💬','ฝึกสนทนา'],['rescue','🆘','ประโยคช่วยชีวิต'],['lsn','🎧','ฟังแล้วตอบ'],['dict','✍️','ฟังแล้วเขียน'],['news','📰','อ่านเรื่องน่ารู้'],['articles','📖','บทความ'],['review','⏰','ทวนตามรอบ'],['settings','💾','สำรองข้อมูล']].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i>'+m[2]+'</button>'}).join('')+'</div>'+
+   '<div class="modes">'+[['list','📚','คำศัพท์ทั้งหมด'],['flash','🃏','แฟลชการ์ด'],['quiz','📝','ฝึกทำแบบทดสอบ'],['games','🎮','เกม'],['listen','🎧','การฟัง'],['read','📖','การอ่าน'],['rev','⏰','ทวน'],['talk','💬','ฝึกสนทนา'],['rescue','🆘','ประโยคช่วยชีวิต'],['use','💼','การใช้งาน'],['root','🌳','รากคำ'],['rad','🧩','部首 รากอักษร'],['settings','💾','สำรองข้อมูล']].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i>'+m[2]+'</button>'}).join('')+'</div>'+
    '<div class="card" style="margin-top:12px"><b>ทวนตามรอบ (SRS)</b><div class="grid" style="margin-top:8px">'+
    [['due','ถึงรอบทวน'],['forgot','ลืม'],['learn','กำลังจำ'],['known','จำได้แล้ว'],['new','ยังไม่เรียน']].map(function(x){return '<div class="stat"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></div>'}).join('')+
    '</div><div class="row" style="margin-top:10px"><button class="btn pri" id="go-rev"'+(c.due+c.forgot?'':' disabled')+'>ทวนคำที่ถึงรอบ ('+(c.due)+')</button>'+
@@ -457,7 +508,7 @@ function home(v){
    '<p class="muted" style="margin:10px 0 0">ตอบถูก → รอบทวนห่างออกไป (1 → 2.5 → 6 → 15 วัน…) · ลืม → กลับมาใน 10 นาที</p></div>';
   $('go-rev').onclick=function(){ tab='review'; render() };
   $('go-new').onclick=function(){ tab='review'; startReview('new') };
-  v.onclick=function(e){ var b=e.target.closest('[data-go]'); if(b){ tab=b.dataset.go; render() } };
+  v.onclick=function(e){ var b=e.target.closest('[data-go]'); if(b){ savedFrom=''; page=0; tab=b.dataset.go; render() } };
 }
 
 // ---------- ทวน (แฟลชการ์ด) ----------
@@ -498,40 +549,33 @@ function sentHTML(list){ return '<div style="margin-top:8px">'+list.map(function
 
 // ---------- รายการคำศัพท์ ----------
 var filt='all', q='', page=0;
-function wordRow(w,i){ var sv=tyGet('saved').indexOf(w.h)>=0, st=ST[status(w)];
-  return '<tr><td class="muted" style="white-space:nowrap"><button class="ib ex" data-ex="1" title="ดูประโยค">▸</button> '+(i+1)+'</td><td class="zh" data-h="'+esc(w.h)+'">'+esc(w.h)+'</td><td class="py" style="text-align:left">'+esc(w.p)+'</td><td>'+esc(w.t)+' <span class="tag '+st[1]+'">'+st[0]+'</span></td>'+
-   '<td style="white-space:nowrap"><button class="ib" data-say="'+esc(w.h)+'">▶</button> <button class="ib'+(sv?' on':'')+'" data-sv="'+esc(w.h)+'">'+(sv?'♥':'♡')+'</button></td></tr>'+
-   '<tr class="exr" hidden><td></td><td colspan="4">'+w.s.slice(0,3).map(function(x){return '<div class="sent"><div class="zh">'+esc(x[0])+' <button class="spk" data-say="'+esc(x[0])+'">🔊</button></div><div class="p">'+esc(x[1])+'</div><div>'+esc(x[2])+'</div></div>'}).join('')+'</td></tr>' }
-function wordTable(L,v,again){
-  var per=15, pages=Math.max(1,Math.ceil(L.length/per)); if(page>=pages) page=pages-1;
-  var h='<table class="vt"><tr><th>#</th><th>คำศัพท์</th><th>พินอิน</th><th>'+(LANG==='en'?'ความหมาย (ENG)':'ความหมายไทย')+'</th><th>ฟัง / บันทึก</th></tr>'+
-    L.slice(page*per,page*per+per).map(function(w,j){return wordRow(w,page*per+j)}).join('')+'</table>';
-  if(pages>1) h+='<div class="pg"><button class="btn" data-pg="'+(page-1)+'"'+(page?'':' disabled')+'>‹</button><span class="muted" style="align-self:center">หน้า '+(page+1)+' / '+pages+'</span><button class="btn" data-pg="'+(page+1)+'"'+(page<pages-1?'':' disabled')+'>›</button></div>';
+function wordTable(L){
+  var per=20, pages=Math.max(1,Math.ceil(L.length/per)); if(page>=pages) page=pages-1;
+  if(!L.length) return '<p class="muted center">ไม่พบคำ</p>';
+  var h='<div class="ghead" id="wtop"><span class="num">'+(level===7?'7+':level)+'</span><b>HSK '+(level===7?'7–9':level)+'</b><span class="cnt">'+L.length+' คำ</span></div><div class="xgrid">'+L.slice(page*per,page*per+per).map(xCard).join('')+'</div>';
+  if(pages>1) h+='<div class="pg"><button class="btn" data-pg="'+(page-1)+'"'+(page?'':' disabled')+' aria-label="หน้าก่อน">‹</button><span class="muted" style="align-self:center">หน้า '+(page+1)+' / '+pages+'</span><button class="btn" data-pg="'+(page+1)+'"'+(page<pages-1?'':' disabled')+' aria-label="หน้าถัดไป">›</button></div>';
   return h;
 }
-function tableClick(e,again){ var d=e.target.dataset;
-  if(d.ex){ var r=e.target.closest('tr').nextElementSibling; r.hidden=!r.hidden; e.target.textContent=r.hidden?'▸':'▾'; return true }
-  if(d.say){ speak(d.say); return true }
-  if(d.sv){ tyToggle('saved',d.sv,tyGet('saved').indexOf(d.sv)<0); again(); return true }
-  if(d.pg!==undefined){ page=+d.pg; again(); return true }
-  if(d.h){ detail(words.filter(function(w){return w.h===d.h})[0]); return true }
-}
+function tableClick(e,again){ var t=e.target.closest('button'); 
+  if(t&&t.dataset.pg!==undefined){ page=+t.dataset.pg; again(); var w=$('wtop'); if(w) w.scrollIntoView(); return true }
+  if(t&&t.dataset.root){ XS.root=t.dataset.root; tab='root'; render(); scrollTo(0,0); return true }
+  return cardClick(e) }
 function list(v){
   var fs=[['all','ทั้งหมด'],['saved','ที่บันทึก'],['forgot','ลืม'],['due','ถึงรอบ'],['learn','กำลังจำ'],['known','จำได้แล้ว'],['new','ยังไม่เรียน']], SV=tyGet('saved');
   var L=words.filter(function(w){ var ok= filt==='all'||(filt==='saved'?SV.indexOf(w.h)>=0:filt==='due'?isDue(w):status(w)===filt); return ok && (!q|| (w.h+w.p+tyNorm(w.p)+w.t).toLowerCase().indexOf(q.toLowerCase())>=0) });
   v.innerHTML='<div class="card"><div class="row" style="margin-bottom:10px"><input id="q" placeholder="ค้นหา จีน / พินอิน / ไทย" value="'+esc(q)+'" style="flex:1;min-width:180px">'+
    '<select id="f">'+fs.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===filt?' selected':'')+'>'+f[1]+'</option>'}).join('')+'</select></div>'+
-   '<p class="muted">'+L.length+' คำ · กดที่ตัวจีนเพื่อดูประโยคตัวอย่าง 5 ประโยค</p>'+wordTable(L)+'</div>';
+   '<p class="muted">'+L.length+' คำ · กด + เพื่อดูประโยคตัวอย่าง · กด ♡ เพื่อบันทึก</p></div>'+wordTable(L);
   $('q').oninput=function(){ q=this.value; page=0; list(v); var i=$('q'); i.focus(); i.setSelectionRange(q.length,q.length) };
   $('f').onchange=function(){ filt=this.value; page=0; list(v) };
   v.onclick=function(e){ tableClick(e,function(){ list(v) }) };
 }
 function savedT(v){ var SV=tyGet('saved'), L=words.filter(function(w){return SV.indexOf(w.h)>=0});
-  v.innerHTML='<div class="card"><b>♡ คำศัพท์ที่บันทึก</b> <span class="muted">('+L.length+' คำ)</span>'+(L.length?wordTable(L)+'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="quiz">📝 แบบทดสอบ</button><button class="btn pri" data-go="flash">🃏 แฟลชการ์ด</button><button class="btn" data-go="typing">⌨️ ฝึกพิมพ์</button><button class="btn" data-go="games">🎮 เกม</button></div>':'<p class="muted">ยังไม่มีคำที่บันทึก — กด ♡ ที่หน้าคำศัพท์ แบบทดสอบ หรือแฟลชการ์ด</p>')+'</div>';
+  v.innerHTML='<div class="card"><b>♡ คำศัพท์ที่บันทึก</b> <span class="muted">('+L.length+' คำ)</span>'+(L.length?'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="quiz">📝 แบบทดสอบ</button><button class="btn pri" data-go="flash">🃏 แฟลชการ์ด</button><button class="btn" data-go="typing">⌨️ ฝึกพิมพ์</button><button class="btn" data-go="games">🎮 เกม</button></div>':'<p class="muted">ยังไม่มีคำที่บันทึก — กด ♡ ที่หน้าคำศัพท์ แบบทดสอบ หรือแฟลชการ์ด</p>')+'</div>'+(L.length?wordTable(L):'');
   v.onclick=function(e){ var g=e.target.dataset.go; if(g){ QZ.src=FL.src=TY.src='saved'; QZ.list=FL.list=TY.list=null; pool='saved'; tab=g; return render() } tableClick(e,function(){ savedT(v) }) };
 }
 function wrongT(v){ var WR=tyGet('wrong'), L=words.filter(function(w){return WR.indexOf(w.h)>=0});
-  v.innerHTML='<div class="card"><b>🔁 ทบทวนคำผิด</b> <span class="muted">('+L.length+' คำ — ตอบผิดในแบบทดสอบ / พิมพ์ จะเข้ามาที่นี่ ตอบถูกแล้วจะออกเอง)</span>'+(L.length?wordTable(L)+'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="quiz">ทำแบบทดสอบคำผิด</button><button class="btn" data-go="typing">ฝึกพิมพ์คำผิด</button><button class="btn" data-go="flash">แฟลชการ์ดคำผิด</button></div>':'<p class="muted">ยังไม่มีคำผิด เก่งมาก!</p>')+'</div>';
+  v.innerHTML='<div class="card"><b>🔁 ทบทวนคำผิด</b> <span class="muted">('+L.length+' คำ — ตอบผิดในแบบทดสอบ / พิมพ์ จะเข้ามาที่นี่ ตอบถูกแล้วจะออกเอง)</span>'+(L.length?'<div class="row" style="margin-top:10px"><button class="btn pri" data-go="quiz">ทำแบบทดสอบคำผิด</button><button class="btn" data-go="typing">ฝึกพิมพ์คำผิด</button><button class="btn" data-go="flash">แฟลชการ์ดคำผิด</button></div>':'<p class="muted">ยังไม่มีคำผิด เก่งมาก!</p>')+'</div>'+(L.length?wordTable(L):'');
   v.onclick=function(e){ var g=e.target.dataset.go; if(g){ QZ.src=FL.src=TY.src='wrong'; QZ.list=FL.list=TY.list=null; tab=g; return render() } tableClick(e,function(){ wrongT(v) }) };
 }
 // ---------- แบบทดสอบ ----------
@@ -648,15 +692,16 @@ function games(v){
    '<div class="card"><b>🧩 จับคู่</b><p class="muted">จับคู่คำจีนกับความหมายไทย ครั้งละ 10 คู่ · เลือกคำที่ยังไม่เคยเล่นก่อน</p>'+mProg(P)+'<button class="btn pri" data-gm="match">เล่น</button> <button class="btn" data-ml="1">📋 ดูคำที่เล่นแล้ว/ยังไม่เล่น</button></div>'+
    '<div class="card"><b>✏️ เติมคำในช่องว่าง</b><p class="muted">เลือกคำที่หายไปจากประโยค</p><button class="btn pri" data-gm="fill">เล่น</button></div>'+
    '<div class="card"><b>🎯 เลือกความหมาย</b><p class="muted">5 ช้อยส์ สลับได้ จีน→ไทย / ไทย→จีน</p><button class="btn pri" data-gm="zh2th">จีน→ไทย</button> <button class="btn pri" data-gm="th2zh">ไทย→จีน</button></div>'+
-   '<div class="card"><b>🎧 ฟังเสียง</b><p class="muted">ฟังแล้วเลือกคำที่ได้ยิน (5 ช้อยส์)</p><button class="btn pri" data-gm="listen">เล่น</button></div></div>';
+   '<div class="card"><b>🎧 ฟังเสียง</b><p class="muted">ฟังแล้วเลือกคำที่ได้ยิน (5 ช้อยส์)</p><button class="btn pri" data-gm="listen">เล่น</button></div>'+
+   '<div class="card"><b>⌨️ พิมพ์คำศัพท์</b><p class="muted">ดูคำแล้วพิมพ์คำตอบ ฝึกจำตัวอักษรและพินอิน</p><button class="btn pri" data-gt="1">เล่น</button></div></div>';
   $('pool').onchange=function(){ pool=this.value; games(v) };
-  v.onclick=function(e){ var d=e.target.dataset; if(d.gm) launch(d.gm); if(d.ml) mList(v) };
+  v.onclick=function(e){ var d=e.target.dataset; if(d.gm) launch(d.gm); if(d.ml) mList(v); if(d.gt){ var ts=pool==='saved'||pool==='wrong'?pool:'all'; if(TY.src!==ts){ TY.src=ts; TY.list=null } tab='typing'; render() } };
 }
 function mGet(){ try{ return JSON.parse(LS.getItem('hsk_mplayed_'+level))||[] }catch(e){ return [] } }
 function mProg(P){ var M=mGet(), n=P.filter(function(w){return M.indexOf(w.h)>=0}).length, pc=P.length?Math.round(n*100/P.length):0;
-  return '<p style="margin:6px 0">เล่นแล้ว <b>'+n+'</b> / '+P.length+' คำ · เหลือ '+(P.length-n)+'</p><div style="height:8px;background:#0002;border-radius:4px;margin-bottom:8px"><div style="height:8px;width:'+pc+'%;background:#4caf50;border-radius:4px"></div></div>' }
+  return '<p style="margin:6px 0">เล่นแล้ว <b>'+n+'</b> / '+P.length+' คำ · เหลือ '+(P.length-n)+'</p><div style="height:8px;background:var(--line);border-radius:4px;margin-bottom:8px"><div style="height:8px;width:'+pc+'%;background:#4caf50;border-radius:4px"></div></div>' }
 function mList(v){ var P=poolWords(), M=mGet(), done=P.filter(function(w){return M.indexOf(w.h)>=0}), todo=P.filter(function(w){return M.indexOf(w.h)<0});
-  var chip=function(w){return '<span style="display:inline-block;margin:3px;padding:3px 8px;border-radius:6px;background:#0001" title="'+esc(w.t)+'">'+esc(w.h)+'</span>'};
+  var chip=function(w){return '<span style="display:inline-block;margin:3px;padding:3px 8px;border-radius:6px;background:var(--line)" title="'+esc(w.t)+'">'+esc(w.h)+'</span>'};
   v.innerHTML='<div class="card"><b>🧩 จับคู่ — ความคืบหน้า</b>'+mProg(P)+'<div class="row"><button class="btn pri" data-gm="match">เล่นต่อ</button><button class="btn" data-bk="1">← กลับหน้าเกม</button><button class="btn" data-rs="1">เริ่มนับใหม่</button></div></div>'+
    '<div class="card"><b>⬜ ยังไม่เล่น ('+todo.length+')</b><div class="zh">'+todo.map(chip).join('')+'</div></div>'+
    '<div class="card"><b>✅ เล่นแล้ว ('+done.length+')</b><div class="zh">'+done.map(chip).join('')+'</div></div>';
@@ -954,27 +999,37 @@ function settings(v){
 
 // ---------- ภาษาคำแปล + การใช้งาน / รากคำ / รากอักษร ----------
 var LANG=LS.getItem('hsk_lang')==='en'?'en':'th', EN={}, XS={tp:'biz',root:'',rad:''};
-function loadIdx(cb){ if(window.HSK_IDX) return cb(); var s=document.createElement('script'); s.src=DATA_BASE+'idx.js?v=3';
-  s.onload=function(){ HSK_IDX.forEach(function(x){ EN[x[0]]=x[3] }); cb() }; s.onerror=function(){ alert('โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง'); }; document.body.appendChild(s) }
+function loadIdx(cb,fail){ if(window.HSK_IDX) return cb(); var s=document.createElement('script'); s.src=DATA_BASE+'idx.js?v=3';
+  s.onload=function(){ HSK_IDX.forEach(function(x){ EN[x[0]]=x[3] }); cb() }; s.onerror=function(){ if(fail) return fail(); alert('โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง') }; document.body.appendChild(s) }
 function applyLang(L){ L.forEach(function(w){ if(w.th===undefined) w.th=w.t; w.t=LANG==='en'&&EN[w.h]?EN[w.h]:w.th }) }
 function langBar(){ [].forEach.call($('hsk-lang').children,function(b){ b.classList.toggle('on',b.dataset.l===LANG) }) }
 $('hsk-lang').onclick=function(e){ var l=e.target.dataset.l; if(!l||l===LANG) return; LANG=l; LS.setItem('hsk_lang',l); FL.list=null; FL.custom=null; QZ.list=null; TY.list=null;
   loadIdx(function(){ applyLang(words); render() }) };
 function xWord(x){ return {h:x[0],p:x[1],t:LANG==='en'&&x[3]?x[3]:x[2],lv:x[4]} }
 var ROOTFIRST='学工班公会面经合客买卖钱价商资收市务计业员车电手网店货购付品服物房机行票路饭菜食药医书钱银股投保信开关上下出入打发动对见问话语词考试读写听说看想感情爱心喜乐高长新好大小美安全旅游酒馆场站室院校师生家人力气水火风雨天花山海';
-function rootOf(h){ var best='', n=0; var p=1e9; h.split('').forEach(function(c){ var k=ROOTFIRST.indexOf(c); if(HSK_ROOT[c]&&k>=0&&k<p){ p=k; best=c } }); if(best) return best; h.split('').forEach(function(c){ if(HSK_ROOT[c]&&HSK_ROOT[c][3]>n){ n=HSK_ROOT[c][3]; best=c } }); return best }
+function rootOf(h){ var best='', n=0; if(!window.HSK_ROOT) return best; var p=1e9; h.split('').forEach(function(c){ var k=ROOTFIRST.indexOf(c); if(HSK_ROOT[c]&&k>=0&&k<p){ p=k; best=c } }); if(best) return best; h.split('').forEach(function(c){ if(HSK_ROOT[c]&&HSK_ROOT[c][3]>n){ n=HSK_ROOT[c][3]; best=c } }); return best }
+var TPMAP=null, idxFail=false;
+function topicsOf(h){ if(!window.HSK_TOPICS) return []; if(!TPMAP){ TPMAP={}; HSK_TOPICS.forEach(function(t){ t[4].forEach(function(x){ (TPMAP[x]=TPMAP[x]||[]).push(t) }) }) } return TPMAP[h]||[] }
+function xCard(w){ var lv=w.lv||level, name=lv===7?'7–9':lv, r=rootOf(w.h), R=r&&HSK_ROOT[r], rd=r&&HSK_CR[r], sv=tyHas('saved',w), st=status(w);
+  return '<div class="xc" role="button" tabindex="0" data-w="'+esc(w.h)+'" data-lv="'+lv+'"><div class="top"><span class="lv l'+lv+'">HSK '+name+'</span><span class="acts"><button class="spk" data-say="'+esc(w.h)+'" aria-label="ฟังเสียง">🔊</button><button class="addc" data-ex="1" aria-label="ดูประโยคตัวอย่าง" aria-expanded="false">+</button></span></div>'+
+    '<span class="zh">'+(r?esc(w.h).replace(r,'<mark>'+r+'</mark>'):esc(w.h))+'</span><span class="xp py">'+esc(w.p)+'</span><span class="xm">'+esc(w.t)+(st!=='new'?' <span class="tag '+ST[st][1]+'">'+ST[st][0]+'</span>':'')+'</span>'+
+    (rd&&rd!==r&&'一丨丶丿乙亅'.indexOf(rd)<0?'<span class="bs">部首 · <b>'+rd+'</b> '+esc(HSK_RAD[rd]||'')+'</span>':'')+
+    '<div class="cfoot">'+(R?'<button class="rbtn" data-root="'+r+'"><b>'+r+'</b> '+esc(LANG==='en'&&R[2]?R[2]:R[1])+'</button>':'')+
+    '<span class="tps">'+topicsOf(w.h).slice(0,2).map(function(t){return '<span title="'+esc(t[2])+'">'+t[1]+'</span>'}).join('')+'</span><button class="hrt'+(sv?' in':'')+'" data-add="1" aria-label="บันทึกคำ">'+(sv?'♥':'♡')+'</button></div><div class="xex" hidden></div></div>' }
+function cardClick(e){ var t=e.target.closest('button'), c=e.target.closest('.xc'); 
+  if(t&&t.dataset.say){ speak(t.dataset.say); return true }
+  if(!c) return false;
+  var x={h:c.dataset.w,lv:+c.dataset.lv};
+  if(t&&t.dataset.add){ var on=!tyHas('saved',x); tyToggleW('saved',x,on); t.classList.toggle('in',on); t.textContent=on?'♥':'♡'; return true }
+  if(t&&t.dataset.ex){ loadLevels([x.lv],function(){ var b=c.querySelector('.xex'), op=b.hidden;
+      if(op&&!b.innerHTML) b.innerHTML=fullWords([x])[0].s.map(function(s){return '<div class="sent"><div class="zh">'+esc(s[0])+' <button class="spk" data-say="'+esc(s[0])+'" aria-label="ฟังประโยค">🔊</button></div><div class="p">'+esc(s[1])+'</div><div>'+esc(s[2])+'</div></div>'}).join('');
+      b.hidden=!op; c.classList.toggle('open',op); t.textContent=op?'−':'+'; t.classList.toggle('in',op); t.setAttribute('aria-expanded',op) }); return true }
+  if(t||e.target.closest('.xex')) return false;
+  loadLevels([x.lv],function(){ detail(fullWords([x])[0]) }); return true }
 function xCards(L){ var h='', lv=0, cnt={};
   L=L.slice().sort(function(a,b){return a.lv-b.lv}); L.forEach(function(w){ cnt[w.lv]=(cnt[w.lv]||0)+1 });
-  var tp={}; HSK_TOPICS.forEach(function(t){ t[4].forEach(function(x){ (tp[x]=tp[x]||[]).push(t) }) });
-  L.forEach(function(w){
-    var name=w.lv===7?'7–9':w.lv;
-    if(w.lv!==lv){ if(lv) h+='</div>'; lv=w.lv; h+='<div class="ghead"><span class="num">'+(lv===7?'7+':lv)+'</span><b>HSK '+name+'</b><span class="cnt">'+cnt[lv]+' คำ</span></div><div class="xgrid">' }
-    var r=rootOf(w.h), R=HSK_ROOT[r], rd=r&&HSK_CR[r], sv=tyHas('saved',w);
-    h+='<div class="xc" role="button" tabindex="0" data-w="'+esc(w.h)+'" data-lv="'+w.lv+'"><div class="top"><span class="lv l'+w.lv+'">HSK '+name+'</span><span><button class="spk" data-say="'+esc(w.h)+'" aria-label="ฟังเสียง">🔊</button><button class="addc'+(sv?' in':'')+'" data-add="'+esc(w.h)+'" data-lv="'+w.lv+'" title="บันทึกคำ">'+(sv?'✓':'+')+'</button></span></div>'+
-      '<span class="zh">'+(r?esc(w.h).replace(r,'<mark>'+r+'</mark>'):esc(w.h))+'</span><span class="xp py">'+esc(w.p)+'</span><span class="xm">'+esc(w.t)+'</span>'+
-      (rd&&rd!==r&&'一丨丶丿乙亅'.indexOf(rd)<0?'<span class="bs">部首 · <b>'+rd+'</b> '+esc(HSK_RAD[rd]||'')+'</span>':'')+
-      '<div class="cfoot">'+(R?'<button class="rbtn" data-root="'+r+'"><b>'+r+'</b> '+esc(LANG==='en'&&R[2]?R[2]:R[1])+'</button>':'')+
-      '<span class="tps">'+(tp[w.h]||[]).slice(0,2).map(function(t){return '<span title="'+esc(t[2])+'">'+t[1]+'</span>'}).join('')+'</span></div></div>' });
+  L.forEach(function(w){ if(w.lv!==lv){ if(lv) h+='</div>'; lv=w.lv; h+='<div class="ghead"><span class="num">'+(lv===7?'7+':lv)+'</span><b>HSK '+(lv===7?'7–9':lv)+'</b><span class="cnt">'+cnt[lv]+' คำ</span></div><div class="xgrid">' }
+    h+=xCard(w) });
   return h+(lv?'</div>':'<p class="muted">ไม่พบคำ</p>') }
 function loadLevels(lvs,cb){ var n=0, keep=level; if(!lvs.length) return cb();
   lvs.forEach(function(l){ window.HSK_DATA=window.HSK_DATA||{}; if(HSK_DATA[l]) return ++n===lvs.length&&cb();
@@ -1013,15 +1068,12 @@ function explore(v){
     v.innerHTML=h;
     function go(){ var c=($('x-q').value.match(/[一-鿿]/)||[])[0]; if(!c) return; if(!ALL.some(function(w){return w.h.indexOf(c)>=0})) return alert('ไม่พบคำที่มีอักษร '+c); XS.root=c; explore(v) }
     if($('x-q')) $('x-q').onkeydown=function(e){ if(e.key==='Enter') go() };
-    v.onclick=function(e){ var t=e.target.closest('button,[data-w]'); if(!t) return; var d=t.dataset;
-      if(d.say) return speak(d.say);
-      if(d.add){ var aw={h:d.add,lv:+d.lv}, on=!tyHas('saved',aw); tyToggleW('saved',aw,on); t.classList.toggle('in',on); t.textContent=on?'✓':'+'; return }
+    v.onclick=function(e){ if(cardClick(e)) return; var t=e.target.closest('button'); if(!t) return; var d=t.dataset;
       if(d.tp){ XS.tp=d.tp; return explore(v) }
       if(d.root){ XS.root=d.root; if(tab!=='root'){ tab='root'; render(); scrollTo(0,0); return } return explore(v) }
       if(d.go) return go();
       if(d.rad!==undefined){ XS.rad=d.rad; return explore(v) }
-      if(d.deck) return makeDeck(L,name);
-      if(d.w){ var x={h:d.w,lv:+d.lv}; loadLevels([x.lv],function(){ detail(fullWords([x])[0]) }) } };
+      if(d.deck) return makeDeck(L,name) };
   });
 }
 
