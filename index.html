@@ -368,6 +368,36 @@ html.hskdark,html.hskdark body{background:#171112}
 #hskapp .rnote{font-size:12.5px;color:var(--terra);background:var(--ambersoft);border-radius:9px;padding:7px 11px}
 #hskapp:not(.dark) .rnote{color:#8a4318}
 #hskapp.nopy .exb .py,#hskapp.nopy .wch .py{display:none}
+/* ---------- เกมด่านคำศัพท์ ---------- */
+#hskapp .hwtop{display:flex;gap:10px;margin-bottom:12px}#hskapp .hwtop>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
+#hskapp .hwtop b{display:block;font-size:20px;color:var(--mt)}
+#hskapp .hwg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px}
+#hskapp .hwg button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px 10px;cursor:pointer;min-width:0;font-size:14px;line-height:1.3}
+#hskapp .hwg i{display:block;font-style:normal;font-size:36px;line-height:1.25}#hskapp .hwg small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+#hskapp .hwp{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:7px 8px 0}#hskapp .hwp u{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .35s}
+#hskapp.hwplay .hero,#hskapp.hwplay .hero+.row,#hskapp.hwplay #hsk-nav{display:none} #hskapp .hwbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}#hskapp .hwbar .hwp{flex:1;height:12px;margin:0}
+#hskapp .hwx{border:0;background:none;color:var(--mute);font-size:22px;width:44px;height:44px;cursor:pointer;padding:0}
+#hskapp .hwt{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}#hskapp .hwt u{display:block;height:100%;background:var(--gold);transform-origin:left;animation:hwt linear forwards}
+@keyframes hwt{to{transform:scaleX(0)}}
+#hskapp .hwc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 14px 20px;text-align:center;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hskapp .hwc h4{margin:0;font-weight:400;font-size:14px;color:var(--mute)}
+#hskapp .hwpic{font-size:104px;line-height:1.15;animation:hwpop .35s}#hskapp .hwpic.t{font-size:27px;line-height:1.4;color:var(--mt);font-weight:500;padding:16px 6px;overflow-wrap:anywhere}
+@keyframes hwpop{from{transform:scale(.6);opacity:0}70%{transform:scale(1.07)}}
+#hskapp .hww{font-size:42px;font-weight:500;line-height:1.25;color:var(--ink)}#hskapp .hwc .py{font-size:18px;color:var(--terra);margin-top:-8px}
+#hskapp .hwdrop{width:min(230px,80%);min-height:112px;border:2.5px dashed var(--terra);border-radius:20px;display:grid;place-items:center;color:var(--mute);font-size:14px;transition:.15s}
+#hskapp .hwdrop.over{background:var(--ambersoft);transform:scale(1.05)}
+#hskapp .hw4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}#hskapp .hw4.t,#hskapp .hw2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#hskapp .hwb{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;min-height:62px;padding:8px 4px;cursor:pointer;font-size:17px;line-height:1.3;min-width:0;overflow-wrap:anywhere;transition:background .15s,border-color .15s,opacity .15s}
+#hskapp .hwb.e{font-size:46px;line-height:1.2}#hskapp .hwb.z{font-size:27px;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}#hskapp .hwb.dg{touch-action:none;position:relative}
+#hskapp .hwb.sel{border-color:var(--terra);background:var(--ambersoft)}#hskapp .hwb.ok{border-color:var(--green);background:var(--greensoft)}#hskapp .hwb.bad{border-color:var(--bad);background:var(--badsoft);animation:hwsh .35s}#hskapp .hwb.off{opacity:.22;pointer-events:none}
+@keyframes hwsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#hskapp .hws{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#hskapp .hws span{min-width:56px;height:62px;padding:0 6px;border-radius:14px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:32px}#hskapp .hws span.q{border-color:var(--terra);border-style:dashed;color:var(--terra)}
+#hskapp .hwtf{display:flex;gap:34px;align-items:center;color:var(--mute)}#hskapp .hwtf button{width:86px;height:86px;border-radius:50%;border:2px solid var(--line);border-bottom-width:5px;background:var(--bg);font-size:38px;cursor:pointer;line-height:1;padding:0}#hskapp .hwtf [data-a="0"]{color:var(--bad)}#hskapp .hwtf [data-a="1"]{color:var(--green)}
+#hskapp .hwfb{margin-top:12px;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;animation:hwup .22s}#hskapp .hwfb.g{background:var(--greensoft);border:1px solid var(--green)}#hskapp .hwfb.r{background:var(--badsoft);border:1px solid var(--bad)}#hskapp .hwfb>div{flex:1;min-width:0}#hskapp .hwfb b{font-size:17px}
+@keyframes hwup{from{transform:translateY(18px);opacity:0}}
+#hskapp .hwl{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;text-align:left}#hskapp .hwl div{background:var(--bg);border-radius:14px;padding:8px 10px;font-size:13px;min-width:0;overflow-wrap:anywhere}#hskapp .hwl b{font-size:19px;font-weight:500}
+@media (max-width:380px){#hskapp .hwb.e{font-size:38px}#hskapp .hwpic{font-size:88px}}
+@media (prefers-reduced-motion:reduce){#hskapp .hwpic,#hskapp .hwb,#hskapp .hwfb{animation:none!important}}
 </style>
 
 <div class="hero"><span class="ribbon">HSK 3.0 · คำศัพท์ + ประโยคตัวอย่าง</span><h1>คลังภาษาจีน</h1>
@@ -503,7 +533,7 @@ $('hsk-theme').onclick=function(){ var d=!APP.classList.contains('dark'); APP.cl
 themeBtn();
 
 // ---------- เมนู ----------
-var savedFrom='', rootFrom='', PARENT={talk:'speak',rescue:'speak',lsn:'listen',dict:'listen',news:'read',articles:'read',review:'rev',wrong:'rev',typing:'games'};
+var savedFrom='', rootFrom='', PARENT={talk:'speak',rescue:'speak',lsn:'listen',dict:'listen',news:'read',articles:'read',review:'rev',wrong:'rev',typing:'games',hw:'games'};
 var GROUP={speak:['🗣️','การพูด',[['talk','💬','ฝึกสนทนา','บทสนทนา ฟัง พูดตาม และสวมบทบาท'],['rescue','🆘','ประโยคช่วยชีวิต','ใช้ตอนฟังไม่ทันหรือพูดไม่ออก']]],
  listen:['🎧','การฟัง',[['lsn','🎧','ฟังแล้วตอบ','ฟังประโยค แล้วเลือกคำตอบที่เหมาะสม'],['dict','✍️','ฟังแล้วเขียน','ฟังแล้วพิมพ์ตามที่ได้ยิน']]],
  read:['📖','การอ่าน',[['news','📰','อ่านเรื่องน่ารู้','เรื่องสั้นแยกตามหมวดและระดับ แตะคำเพื่อดูความหมาย'],['articles','📖','บทความ','บทความที่ใช้คำศัพท์ในระดับนี้']]],
@@ -515,11 +545,11 @@ function groupPage(v){ var G=GROUP[tab], c=tab==='rev'?counts():null;
   v.innerHTML='<div class="gt">'+G[0]+' '+G[1]+'</div><div class="glist">'+G[2].map(function(m){return '<button data-go="'+m[0]+'"><i>'+m[1]+'</i><span><b>'+m[2]+'</b><small>'+m[3]+'</small></span>'+(c?'<span class="n">'+n[m[0]]+' คำ</span>':'')+'</button>'}).join('')+'</div>';
   v.onclick=function(e){ var b=e.target.closest('[data-go]'); if(b){ savedFrom=tab; tab=b.dataset.go; page=0; render() } } }
 var TABS=[['home','หน้าแรก'],['list','คำศัพท์ทั้งหมด'],['quiz','แบบทดสอบ'],['flash','แฟลชการ์ด'],['typing','พิมพ์คำศัพท์'],['wrong','ทบทวนคำผิด'],['saved','คำที่บันทึก'],['review','ทวนตามรอบ'],['games','เกม'],['articles','บทความ'],['settings','สำรองข้อมูล']];
-function nav(){ $('hsk-nav').innerHTML=(tab==='home'?'':(parentOf(tab)?'<button data-t="'+parentOf(tab)+'" class="on">← '+(GROUP[parentOf(tab)]?GROUP[parentOf(tab)][1]:parentOf(tab)==='rad'?'รากอักษร':'เกม')+'</button><button data-t="home">หน้าแรก</button>':'<button data-t="home" class="on">← หน้าแรก</button>'))+'<label class="spd">🔊 ความเร็วเสียง <select id="spd">'+[[.6,'ช้ามาก'],[.75,'ช้า'],[.85,'ปกติ'],[1,'เร็ว'],[1.2,'เร็วมาก']].map(function(r){return '<option value="'+r[0]+'"'+(r[0]===RATE?' selected':'')+'>'+r[1]+' '+r[0]+'x</option>'}).join('')+'</select></label>';
+function nav(){ APP.classList.toggle('hwplay',tab==='hw'&&!!HW.L); $('hsk-nav').innerHTML=(tab==='home'?'':(parentOf(tab)?'<button data-t="'+parentOf(tab)+'" class="on">← '+(GROUP[parentOf(tab)]?GROUP[parentOf(tab)][1]:parentOf(tab)==='rad'?'รากอักษร':'เกม')+'</button><button data-t="home">หน้าแรก</button>':'<button data-t="home" class="on">← หน้าแรก</button>'))+'<label class="spd">🔊 ความเร็วเสียง <select id="spd">'+[[.6,'ช้ามาก'],[.75,'ช้า'],[.85,'ปกติ'],[1,'เร็ว'],[1.2,'เร็วมาก']].map(function(r){return '<option value="'+r[0]+'"'+(r[0]===RATE?' selected':'')+'>'+r[1]+' '+r[0]+'x</option>'}).join('')+'</select></label>';
   $('spd').onchange=function(){ RATE=+this.value; localStorage.setItem('hsk_rate',RATE); speak('你好，这是现在的速度。') } }
-$('hsk-nav').onclick=function(e){ var t=e.target.dataset.t; if(t){ tab=t; render() } };
+$('hsk-nav').onclick=function(e){ var t=e.target.dataset.t; if(t){ clearTimeout(HW.tm); if(t==='games'&&tab==='hw'&&HW.L) t='hw'; HW.L=null; tab=t; render() } };
 $('hsk-level').innerHTML=LEVELS.map(function(l){return '<option value="'+l+'"'+(l===level?' selected':'')+'>HSK '+(l===7?'7–9':l)+(READY[l]?'':' (เร็วๆ นี้)')+'</option>'}).join('');
-$('hsk-level').onchange=function(){ level=+this.value; TY.list=null; QZ.list=null; FL.list=null; FL.custom=null; page=0; LS.setItem('hsk_level',level); loadLevel(render) };
+$('hsk-level').onchange=function(){ level=+this.value; TY.list=null; QZ.list=null; FL.list=null; FL.custom=null; clearTimeout(HW.tm); HW.L=null; page=0; LS.setItem('hsk_level',level); loadLevel(render) };
 
 function render(){ nav(); langBar(); var v=$('hsk-view'); v.onclick=null;
   if(tab==='use'||tab==='root'||tab==='rad') return explore(v);
@@ -527,7 +557,7 @@ function render(){ nav(); langBar(); var v=$('hsk-view'); v.onclick=null;
   if(GROUP[tab]) return groupPage(v);
   if((tab==='list'||tab==='saved'||tab==='wrong')&&!window.HSK_IDX&&!idxFail){ v.innerHTML='<div class="card center muted">กำลังโหลด…</div>'; return loadIdx(render,function(){ idxFail=true; render() }) }
   if(!words.length){ v.innerHTML='<div class="card center muted">ระดับนี้ยังไม่มีคำศัพท์ — กำลังทยอยเพิ่ม</div>'; return }
-  ({home:home,review:review,list:list,games:games,typing:typing,quiz:quizT,flash:flash,wrong:wrongT,saved:savedT,articles:articles,settings:settings,talk:talk,rescue:rescue,lsn:lsn,dict:dict,news:news})[tab](v);
+  ({home:home,review:review,list:list,games:games,typing:typing,quiz:quizT,flash:flash,wrong:wrongT,saved:savedT,articles:articles,settings:settings,hw:hw,talk:talk,rescue:rescue,lsn:lsn,dict:dict,news:news})[tab](v);
 }
 
 // ---------- หน้าแรก ----------
@@ -744,6 +774,7 @@ function games(v){
   v.innerHTML='<div class="card"><div class="row"><span class="muted">เล่นกับคำ:</span><select id="pool">'+
    [['all','ทุกคำ'],['saved','♡ คำที่บันทึก ('+tyGet('saved').length+')'],['wrong','🔁 คำผิด ('+tyGet('wrong').length+')'],['weak','เฉพาะคำที่ลืม / ถึงรอบ'],['seen','คำที่เคยเรียนแล้ว']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pool?' selected':'')+'>'+o[1]+'</option>'}).join('')+
    '</select><span class="muted">('+P.length+' คำ)</span></div><p class="muted" style="margin:8px 0 0">ตอบผิดในเกม → คำนั้นถูกนับว่า "ลืม" และกลับมาให้ทวนเร็วขึ้น</p></div>'+
+   '<div class="glist" style="margin-bottom:12px"><button data-hw="1"><i>🕹️</i><span><b>เกมด่านคำศัพท์</b><small>ดูภาพ ลากใส่คำ เติมตัวที่หาย ใช่หรือไม่ใช่ เล่นเป็นด่านสั้นๆ</small></span></button></div>'+
    '<div class="grid">'+
    '<div class="card"><b>🧩 จับคู่</b><p class="muted">จับคู่คำจีนกับความหมายไทย ครั้งละ 10 คู่ · เลือกคำที่ยังไม่เคยเล่นก่อน</p>'+mProg(P)+'<button class="btn pri" data-gm="match">เล่น</button> <button class="btn" data-ml="1">📋 ดูคำที่เล่นแล้ว/ยังไม่เล่น</button></div>'+
    '<div class="card"><b>✏️ เติมคำในช่องว่าง</b><p class="muted">เลือกคำที่หายไปจากประโยค</p><button class="btn pri" data-gm="fill">เล่น</button></div>'+
@@ -751,7 +782,7 @@ function games(v){
    '<div class="card"><b>🎧 ฟังเสียง</b><p class="muted">ฟังแล้วเลือกคำที่ได้ยิน (5 ช้อยส์)</p><button class="btn pri" data-gm="listen">เล่น</button></div>'+
    '<div class="card"><b>⌨️ พิมพ์คำศัพท์</b><p class="muted">ดูคำแล้วพิมพ์คำตอบ ฝึกจำตัวอักษรและพินอิน</p><button class="btn pri" data-gt="1">เล่น</button></div></div>';
   $('pool').onchange=function(){ pool=this.value; games(v) };
-  v.onclick=function(e){ var d=e.target.dataset; if(d.gm) launch(d.gm); if(d.ml) mList(v); if(d.gt){ var ts=pool==='saved'||pool==='wrong'?pool:'all'; if(TY.src!==ts){ TY.src=ts; TY.list=null } tab='typing'; render() } };
+  v.onclick=function(e){ var d=e.target.dataset; if(e.target.closest('[data-hw]')){ HW.L=null; tab='hw'; return render() } if(d.gm) launch(d.gm); if(d.ml) mList(v); if(d.gt){ var ts=pool==='saved'||pool==='wrong'?pool:'all'; if(TY.src!==ts){ TY.src=ts; TY.list=null } tab='typing'; render() } };
 }
 function mGet(){ try{ return JSON.parse(LS.getItem('hsk_mplayed_'+level))||[] }catch(e){ return [] } }
 function mProg(P){ var M=mGet(), n=P.filter(function(w){return M.indexOf(w.h)>=0}).length, pc=P.length?Math.round(n*100/P.length):0;
@@ -835,6 +866,117 @@ function gListen(){
     after:'<br>'+esc(w.p)} }), 'listen', gListen);
 }
 
+
+// ---------- เกมด่านคำศัพท์: ภาพ → คำ ----------
+var HW={src:LS.getItem('hsk_hwsrc')||'pic',time:LS.getItem('hsk_hwtime')!=='0',L:null,tm:0}, HWSEC=15;
+var HWG=[['drag','👆','ลากภาพใส่คำ'],['miss','🔤','เติมตัวที่หาย'],['tf','✅','ใช่หรือไม่ใช่'],['match','🧩','จับคู่ภาพ'],['choice','🎯','เลือกคำให้ตรงภาพ'],['spell','🧱','เรียงตัวอักษร']];
+function hwGet(){ try{ return JSON.parse(LS.getItem('hsk_hw'))||[] }catch(e){ return [] } }
+function hwDay(n){ var d=new Date(); d.setDate(d.getDate()-(n||0)); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate() }
+function hwStreak(add){ var s={d:'',n:0}; try{ s=JSON.parse(LS.getItem('hsk_hwst'))||s }catch(e){}
+  if(add&&s.d!==hwDay()){ s={d:hwDay(),n:s.d===hwDay(1)?s.n+1:1}; LS.setItem('hsk_hwst',JSON.stringify(s)) }
+  return s.d===hwDay()||s.d===hwDay(1)?s.n:0 }
+function hwUnits(){ var by={};
+  if(HW.src==='pic'){ HSK_IDX.forEach(function(x){ by[x[0]]=x });
+    return HSK_PICS.map(function(T){ return {n:T[0],e:T[1],w:T[2].map(function(a){ var x=by[a[0]]; return {h:x[0],p:x[1],th:x[2],t:x[2],lv:x[4],e:a[1]} })} }) }
+  var U=[], P={}; HSK_PICS.forEach(function(T){ T[2].forEach(function(a){ P[a[0]]=a[1] }) });
+  for(var i=0;i<words.length;i+=15) U.push({n:'ด่าน '+(i/15+1),e:'',w:words.slice(i,i+15).map(function(w){ return {h:w.h,p:w.p,th:w.th===undefined?w.t:w.th,t:w.t,lv:w.lv||level} })});
+  if(U.length>1&&U[U.length-1].w.length<6){ var z=U.pop(); U[U.length-1].w=U[U.length-1].w.concat(z.w) }
+  U.forEach(function(u){ var f=u.w.filter(function(w){return P[w.h]})[0]; u.e=f?P[f.h]:'⭐' }); return U }
+function hw(v){ clearTimeout(HW.tm);
+  if(!window.HSK_IDX||!window.HSK_PICS){ v.innerHTML='<div class="card center muted">กำลังโหลด…</div>';
+    return loadIdx(function(){ if(window.HSK_PICS) return render(); var s=document.createElement('script'); s.src=DATA_BASE+'pics.js?v=1'; s.onload=function(){ if(tab==='hw') render() }; s.onerror=function(){ alert('โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง') }; document.body.appendChild(s) }) }
+  if(HW.L){ applyLang(HW.L.deck); return hwStep(v) }
+  var U=hwUnits(), M={}, all=0, got=0; hwGet().forEach(function(h){ M[h]=1 });
+  U.forEach(function(u){ u.k=u.w.filter(function(w){return M[w.h]}).length; all+=u.w.length; got+=u.k });
+  v.innerHTML='<div class="gt">🕹️ เกมด่านคำศัพท์</div><div class="hwtop"><div><b>🔥 '+hwStreak()+'</b>วันติดกัน</div><div><b>'+got+' / '+all+'</b>คำที่ผ่านแล้ว</div><div data-tm="1" role="button" tabindex="0" style="cursor:pointer"><b>⏱ '+(HW.time?'เปิด':'ปิด')+'</b>จับเวลา '+HWSEC+' วิ</div></div>'+
+   '<div class="seg"><button data-src="pic" class="btn '+(HW.src==='pic'?'on':'')+'">🖼️ เกมภาพ</button><button data-src="hsk" class="btn '+(HW.src==='hsk'?'on':'')+'">คำ HSK '+(level===7?'7–9':level)+'</button></div>'+
+   '<div class="hwg">'+U.map(function(u,i){ return '<button data-u="'+i+'"><i>'+u.e+'</i>'+u.n+'<span class="hwp"><u style="width:'+(u.k/u.w.length*100)+'%"></u></span><small>'+(u.k===u.w.length?'✓ ครบ ':'')+u.k+'/'+u.w.length+'</small></button>' }).join('')+'</div>'+
+   '<b>เล่นทีละเกม</b> <span class="muted">สุ่มจากทุกหมวดด้านบน</span><div class="hwg">'+HWG.map(function(g){ return '<button data-g="'+g[0]+'"><i>'+g[1]+'</i>'+(HW.src==='pic'?g[2]:g[2].replace('ภาพ','ความหมาย'))+'</button>' }).join('')+'</div>';
+  v.onclick=function(e){ var b=e.target.closest('[data-src],[data-u],[data-g],[data-tm]'); if(!b) return; var d=b.dataset;
+    if(d.src){ HW.src=d.src; LS.setItem('hsk_hwsrc',d.src); return hw(v) }
+    if(d.tm){ HW.time=!HW.time; LS.setItem('hsk_hwtime',HW.time?'1':'0'); return hw(v) }
+    if(d.u) hwUnit(+d.u); else hwSolo(d.g) } }
+function hwUnit(i){ var u=hwUnits()[i], M=hwGet(), nw=u.w.filter(function(w){return M.indexOf(w.h)<0}), set=[], Q=[], A=[], B=[], add=function(w){ if(set.length<5&&set.every(function(x){return hwDiff(x,w)})) set.push(w) }; nw.forEach(add);
+  shuffle(u.w).forEach(add);
+  set.forEach(function(w){ if(nw.indexOf(w)>=0) Q.push({g:'learn',w:w}) });
+  set.forEach(function(w,j){ A.push({g:['drag','tf','choice'][j%3],w:w}); B.push({g:w.h.length>1?(j%2?'spell':'miss'):['choice','drag','tf'][j%3],w:w}) });
+  hwStart({name:u.n,e:u.e,deck:u.w,set:set,Q:Q.concat(shuffle(A),{g:'match',ws:set},shuffle(B)),again:function(){ hwUnit(i) }}) }
+function hwSolo(g){ var D=[], s={}; hwUnits().forEach(function(u){ u.w.forEach(function(w){ if(!s[w.h]){ s[w.h]=1; D.push(w) } }) });
+  var set=[]; shuffle(D).forEach(function(w){ if(set.length<10&&(!/miss|spell/.test(g)||w.h.length>1)&&(g!=='match'||set.every(function(x){return hwDiff(x,w)}))) set.push(w) });
+  if(!set.length) return alert('ชุดนี้ไม่มีคำที่ใช้กับเกมนี้ได้');
+  hwStart({name:HWG.filter(function(x){return x[0]===g})[0][2],e:'',deck:D,set:set,solo:1,Q:g==='match'?[{g:g,ws:set.slice(0,5)},{g:g,ws:set.slice(5)}]:set.map(function(w){return {g:g,w:w}}),again:function(){ hwSolo(g) }}) }
+function hwStart(L){ L.i=0; L.miss={}; L.n=L.Q.length; HW.L=L; render(); window.scrollTo(0,0) }
+// คำสองคำต่างกันพอจะเป็นตัวเลือกคนละข้อไหม (ภาพและความหมายไม่ทับกัน)
+function hwDiff(a,b){ if(a.h===b.h||(a.e&&a.e===b.e)) return false; var S=function(w){ return String(w.th).split(/[,;，]/).map(function(x){return x.replace(/\(.*?\)|\s/g,'')}).filter(Boolean) }, B=S(b); return !S(a).some(function(x){ return B.indexOf(x)>=0 }) }
+function hwOther(w,n){ var R=[]; shuffle(HW.L.deck).forEach(function(x){ if(R.length<n&&hwDiff(w,x)&&R.every(function(y){return hwDiff(x,y)})) R.push(x) }); return R }
+function hwPic(w){ return w.e?'<div class="hwpic">'+w.e+'</div>':'<div class="hwpic t">'+esc(w.t)+'</div>' }
+function hwSay(w){ return '<button class="spk" data-say="'+esc(w.h)+'" aria-label="ฟังเสียง">🔊</button>' }
+function hwTile(w,i,c){ return '<button class="hwb '+(w.e?'e':'')+' '+(c||'')+'" data-i="'+i+'">'+(w.e||esc(w.t))+'</button>' }
+function hwChars(w,n){ var X={}, R=[]; HSK_IDX.forEach(function(x){ X[x[0]]=1 });
+  shuffle(HW.L.deck).forEach(function(d){ d.h.split('').forEach(function(c){ if(R.length<n&&/[\u4e00-\u9fff]/.test(c)&&w.h.indexOf(c)<0&&R.indexOf(c)<0&&!w.h.split('').some(function(o,j){ return X[w.h.slice(0,j)+c+w.h.slice(j+1)] })) R.push(c) }) }); return R }
+function hwStep(v){ var L=HW.L; if(L.i>=L.Q.length) return hwEnd(v);
+  var q=L.Q[L.i], w=q.w, wt=w&&w.e?'ภาพ':'ความหมาย', done=false, dly=0, h;
+  var bar='<div class="hwbar"><button class="hwx" data-quit="1" aria-label="ออกจากด่าน">✕</button><span class="hwp"><u style="width:'+(L.i/L.Q.length*100)+'%"></u></span><span class="muted">'+(L.i+1)+'/'+L.Q.length+'</span></div>';
+  function next(){ clearTimeout(HW.tm); if(HW.L!==L||tab!=='hw') return; L.i++; hwStep(v) }
+  function finish(ok){ if(done) return; done=true; clearTimeout(HW.tm); var t=v.querySelector('.hwt u'); if(t) t.style.animationPlayState='paused';
+    if(!ok){ L.miss[w.h]=1; if(!q.re) L.Q.push({g:q.g,w:w,re:1}) } speak(w.h);
+    var f=document.createElement('div'); f.className='hwfb '+(ok?'g':'r'); f.setAttribute('role','status');
+    f.innerHTML='<div><b>'+(ok?['🎉 เยี่ยมมาก!','👏 ถูกต้อง!','🌟 เก่งมาก!'][Math.random()*3|0]:'คำตอบที่ถูก')+'</b><br><span class="zh">'+(w.e||'')+' '+esc(w.h)+'</span> <span class="p">'+esc(w.p)+'</span> · '+esc(w.t)+'</div>'+(ok?'':'<button class="btn pri" data-nx="1">ต่อไป</button>');
+    v.appendChild(f); if(ok) HW.tm=setTimeout(next,1300); else f.scrollIntoView({block:'nearest',behavior:'smooth'}) }
+  function show(t,body){ v.innerHTML=bar+(q.g!=='learn'&&q.g!=='match'&&HW.time?'<div class="hwt"><u style="animation-duration:'+HWSEC+'s"></u></div>':'')+'<div class="hwc"><h4>'+t+'</h4>'+body+'</div>';
+    if(v.querySelector('.hwt')) HW.tm=setTimeout(function(){ if(HW.L!==L||tab!=='hw') return; reveal(); finish(false) },HWSEC*1000) }
+  function tiles(){ return [].slice.call(v.querySelectorAll('.hwb')) }
+  var O, ans, reveal=function(){ tiles().forEach(function(b){ if(+b.dataset.i===ans) b.classList.add('ok') }) }, pick=function(){};
+  clearTimeout(HW.tm);
+  if(q.g==='learn'){ show('คำใหม่',hwPic(w)+'<div class="hww zh">'+esc(w.h)+' '+hwSay(w)+'</div><div class="py">'+esc(w.p)+'</div>'+(w.e?'<div>'+esc(w.t)+'</div>':'')+'<button class="btn pri" data-nx="1" style="min-width:180px;padding:12px">จำได้แล้ว ต่อไป</button>'); speak(w.h) }
+  else if(q.g==='drag'){ O=shuffle([w].concat(hwOther(w,3))); ans=O.indexOf(w);
+    show('ลาก'+wt+'ที่ตรงกับคำมาใส่ในช่อง (แตะก็ได้)','<div class="hww zh">'+esc(w.h)+' '+hwSay(w)+'</div><div class="py">'+esc(w.p)+'</div><div class="hwdrop">วางตรงนี้</div><div class="hw4 '+(w.e?'':'t')+'">'+O.map(function(x,i){return hwTile(x,i,'dg')}).join('')+'</div>');
+    pick=function(b){ var i=+b.dataset.i, z=v.querySelector('.hwdrop'); z.innerHTML='<div class="'+(O[i].e?'hwpic':'')+'" style="'+(O[i].e?'font-size:72px':'font-size:18px;color:var(--ink)')+'">'+(O[i].e||esc(O[i].t))+'</div>'; b.classList.add(i===ans?'ok':'bad'); reveal(); finish(i===ans) };
+    hwDrag(v,function(b){ if(!done) pick(b) }) }
+  else if(q.g==='tf'){ var y=Math.random()<.5, o=y?w:(hwOther(w,1)[0]||w); y=o===w;
+    show(wt+'กับคำตรงกันไหม',hwPic(o)+'<div class="hww zh">'+esc(w.h)+' '+hwSay(w)+'</div><div class="py">'+esc(w.p)+'</div><div class="hwtf"><button data-a="0" aria-label="ไม่ตรง">✗</button>หรือ<button data-a="1" aria-label="ตรง">✓</button></div>');
+    reveal=function(){}; h=function(e){ var b=e.target.closest('[data-a]'); if(b&&!done) finish((b.dataset.a==='1')===y) } }
+  else if(q.g==='choice'){ O=shuffle([w].concat(hwOther(w,3))); ans=O.indexOf(w);
+    show('คำไหนตรงกับ'+wt,hwPic(w)+'<div class="hw2">'+O.map(function(x,i){return '<button class="hwb z" data-i="'+i+'">'+esc(x.h)+'</button>'}).join('')+'</div>');
+    pick=function(b){ var i=+b.dataset.i; b.classList.add(i===ans?'ok':'bad'); reveal(); finish(i===ans) } }
+  else if(q.g==='miss'){ var C=w.h.split(''), at=C.map(function(c,i){return i}).filter(function(i){return /[\u4e00-\u9fff]/.test(C[i])&&!(C[i]==='儿'&&i===C.length-1)}), m=at[Math.random()*at.length|0];
+    O=shuffle([C[m]].concat(hwChars(w,3))); ans=O.indexOf(C[m]);
+    show('ตัวไหนหายไป',hwPic(w)+'<div class="hws zh">'+C.map(function(c,i){return '<span class="'+(i===m?'q':'')+'">'+(i===m?'＿':esc(c))+'</span>'}).join('')+'</div><div class="py">'+esc(w.p)+'</div><div class="hw4">'+O.map(function(c,i){return '<button class="hwb z" data-i="'+i+'">'+c+'</button>'}).join('')+'</div>');
+    var r0=reveal; reveal=function(){ r0(); v.querySelector('.hws .q').textContent=C[m] };
+    pick=function(b){ var i=+b.dataset.i; b.classList.add(i===ans?'ok':'bad'); reveal(); finish(i===ans) } }
+  else if(q.g==='spell'){ var T=w.h.split(''), S=[]; O=shuffle(T.concat(hwChars(w,Math.max(2,6-T.length))));
+    show('แตะตัวอักษรเรียงเป็นคำ (แตะช่องเพื่อเอาออก)',hwPic(w)+'<div class="hws zh"></div><div class="py">'+esc(w.p)+'</div><div class="hw4" style="grid-template-columns:repeat(3,1fr)">'+O.map(function(c,i){return '<button class="hwb z" data-i="'+i+'">'+esc(c)+'</button>'}).join('')+'</div>');
+    var draw=function(){ v.querySelector('.hws').innerHTML=T.map(function(c,i){return '<span data-un="'+i+'" class="'+(S[i]===undefined?'q':'')+'" style="cursor:pointer">'+(S[i]===undefined?'':esc(O[S[i]]))+'</span>'}).join(''); tiles().forEach(function(b){ b.classList.toggle('off',S.indexOf(+b.dataset.i)>=0) }) };
+    draw(); reveal=function(){ v.querySelector('.hws').innerHTML=T.map(function(c){return '<span style="border-color:var(--green)">'+esc(c)+'</span>'}).join('') };
+    pick=function(b){ S.push(+b.dataset.i); draw(); if(S.length===T.length){ var ok=S.map(function(i){return O[i]}).join('')===w.h; reveal(); finish(ok) } };
+    h=function(e){ var u=e.target.closest('[data-un]'); if(u&&!done&&+u.dataset.un<S.length){ S.splice(+u.dataset.un,1); draw() } } }
+  else { var W=q.ws, a=shuffle(W), b2=shuffle(W), sel=null, left=W.length;
+    show('จับคู่คำกับ'+(W[0].e?'ภาพ':'ความหมาย'),'<div class="hw2">'+a.map(function(x,i){ return '<button class="hwb z" data-s="L" data-w="'+W.indexOf(x)+'">'+esc(x.h)+'</button>'+hwTile(b2[i],0).replace('data-i="0"','data-s="R" data-w="'+W.indexOf(b2[i])+'"') }).join('')+'</div>');
+    pick=function(b){ if(b.classList.contains('off')) return; if(b.dataset.s==='L') speak(W[+b.dataset.w].h);
+      if(!sel||sel.dataset.s===b.dataset.s){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return }
+      var s=sel; sel=null; s.classList.remove('sel');
+      if(s.dataset.w===b.dataset.w){ [s,b].forEach(function(x){ x.classList.add('ok'); setTimeout(function(){ x.classList.add('off') },280) }); if(!--left) HW.tm=setTimeout(next,700) }
+      else { L.miss[W[+(s.dataset.s==='L'?s:b).dataset.w].h]=1; [s,b].forEach(function(x){ x.classList.add('bad'); setTimeout(function(){ x.classList.remove('bad') },400) }) } } }
+  v.onclick=function(e){ var t=e.target;
+    if(t.closest('[data-quit]')){ clearTimeout(HW.tm); HW.L=null; return render() }
+    if(t.closest('[data-nx]')) return next();
+    if(t.dataset.say) return speak(t.dataset.say);
+    if(h) h(e); var b=t.closest('.hwb'); if(b&&!done&&!(b.classList.contains('dg')&&e.detail)) pick(b) } }
+// ลากด้วยนิ้วหรือเมาส์ แตะเฉยๆ ก็นับว่าเลือก
+function hwDrag(v,cb){ var z=v.querySelector('.hwdrop'); [].forEach.call(v.querySelectorAll('.dg'),function(b){ var s=null, mv=false;
+  function over(e){ var r=z.getBoundingClientRect(); return e.clientX>r.left-24&&e.clientX<r.right+24&&e.clientY>r.top-24&&e.clientY<r.bottom+24 }
+  function reset(){ s=null; b.style.transform=''; b.style.zIndex=''; z.classList.remove('over') }
+  b.onpointerdown=function(e){ if(e.button) return; s=[e.clientX,e.clientY]; mv=false; try{ b.setPointerCapture(e.pointerId) }catch(x){} };
+  b.onpointermove=function(e){ if(!s) return; var x=e.clientX-s[0], y=e.clientY-s[1]; if(!mv&&Math.abs(x)+Math.abs(y)<8) return; mv=true; b.style.zIndex=9; b.style.transform='translate('+x+'px,'+y+'px) scale(1.12)'; z.classList.toggle('over',over(e)) };
+  b.onpointerup=function(e){ if(!s) return; var hit=!mv||over(e); reset(); if(hit) cb(b) };
+  b.onpointercancel=reset }) }
+function hwEnd(v){ var L=HW.L, ok=L.set.filter(function(w){return !L.miss[w.h]}), st=ok.length===L.set.length?3:ok.length*2>=L.set.length?2:1, M=hwGet();
+  if(!L.fin){ L.fin=1; L.set.forEach(function(w){ grade(w,L.miss[w.h]?0:2); if(!L.solo&&!L.miss[w.h]&&M.indexOf(w.h)<0) M.push(w.h) }); LS.setItem('hsk_hw',JSON.stringify(M)); hwStreak(true) }
+  var g=L.deck.filter(function(w){return M.indexOf(w.h)>=0}).length;
+  v.innerHTML='<div class="hwc"><div class="hwpic" style="font-size:52px">'+'⭐'.repeat(st)+'</div><div class="gt" style="margin:0">'+(st===3?'เก่งมาก ผ่านหมดเลย!':'จบด่านแล้ว!')+'</div><div class="hwtop" style="width:100%;margin:0"><div><b>'+ok.length+' / '+L.set.length+'</b>จำได้ทันที</div>'+(L.solo?'':'<div><b>'+g+' / '+L.deck.length+'</b>'+L.name+'</div>')+'<div><b>🔥 '+hwStreak()+'</b>วันติดกัน</div></div>'+
+   '<div class="hwl">'+L.set.map(function(w){ return '<div>'+(L.miss[w.h]?'🔁':'✅')+' '+(w.e||'')+' <b class="zh">'+esc(w.h)+'</b> <span class="p">'+esc(w.p)+'</span><br>'+esc(w.t)+'</div>' }).join('')+'</div>'+(ok.length<L.set.length?'<div class="muted">🔁 = ตอบพลาด จะกลับมาให้ทวนในหน้า "ทวน"</div>':'')+
+   '<div class="row" style="justify-content:center"><button class="btn pri" data-ag="1">'+(L.solo?'เล่นอีกรอบ':g===L.deck.length?'เล่นทวนอีกรอบ':'เล่นต่อ')+'</button><button class="btn" data-quit="1">เลือกหมวดอื่น</button></div></div>';
+  v.onclick=function(e){ if(e.target.dataset.ag) L.again(); if(e.target.dataset.quit){ HW.L=null; render() } } }
 
 // ---------- เกมพิมพ์คำศัพท์ ----------
 var TY={dir:'th2zh',src:'all',i:0,score:0,streak:0,ok:0,tried:0,list:null};
