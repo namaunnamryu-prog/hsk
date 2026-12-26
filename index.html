@@ -365,6 +365,7 @@ html.hskdark,html.hskdark body{background:#171112}
 #hskapp .wch .py{color:var(--terra);font-size:13px}
 #hskapp .wch em{font-style:normal;color:var(--mute);font-size:12px}
 #hskapp .wch .more{font-weight:700;border-radius:999px}
+#hskapp .nhead{margin:12px 0 2px;padding:5px 10px;border-radius:9px;background:var(--ambersoft);font-size:14px}
 #hskapp .rnote{font-size:12.5px;color:var(--terra);background:var(--ambersoft);border-radius:9px;padding:7px 11px}
 #hskapp:not(.dark) .rnote{color:#8a4318}
 #hskapp.nopy .exb .py,#hskapp.nopy .wch .py{display:none}
@@ -521,11 +522,10 @@ function loadRaw(cb){
   window.HSK_ARTICLES=window.HSK_ARTICLES||{};
   if(HSK_DATA[level]){ words=HSK_DATA[level].map(obj); arts=HSK_ARTICLES[level]||[]; return cb() }
   if(!READY[level]){ words=[]; return cb() }
-  var s=document.createElement('script'); s.src=DATA_BASE+'hsk'+level+'.js';
-  s.onload=function(){ words=(HSK_DATA[level]||[]).map(obj); arts=HSK_ARTICLES[level]||[]; cb() };
-  s.onerror=function(){ words=[]; cb() };
-  document.body.appendChild(s);
+  ldHsk(level,function(){ words=(HSK_DATA[level]||[]).map(obj); arts=HSK_ARTICLES[level]||[]; cb() },function(){ words=[]; cb() });
 }
+// ระดับ 7 แยกเป็นสองไฟล์: โหลดประโยคเสริม (hsk7b.js) ก่อน แล้วค่อยโหลดตัวคำ
+function ldHsk(l,ok,bad){ function one(f,next){ var s=document.createElement('script'); s.src=DATA_BASE+f; s.onload=next; s.onerror=bad; document.body.appendChild(s) } if(+l===7&&!HSK_DATA[7]) one('hsk7b.js',function(){ one('hsk7.js',ok) }); else one('hsk'+l+'.js',ok) }
 
 // ---------- โหมดมืด / สว่าง (จำแยกแต่ละเครื่อง ไม่ซิงก์) ----------
 function themeBtn(){ var d=APP.classList.contains('dark'), b=$('hsk-theme'); b.textContent=d?'☀️ สว่าง':'🌙 มืด'; b.setAttribute('aria-label',d?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด') }
@@ -690,7 +690,7 @@ function cardHTML(w){ var zh='<div class="zh">'+esc(w.h)+'</div>';
   return '<div class="fcard" tabindex="0" aria-label="การ์ดคำศัพท์ กดเพื่อพลิก"><span class="stamp yes">จำได้</span><span class="stamp no">ยังไม่ได้</span><div class="finner">'+
    '<div class="fside"><div class="ftag">HSK '+((w.lv||level)===7?'7–9':w.lv||level)+'</div><div class="fmid">'+(FL.front==='zh'?'<div class="py">'+esc(w.p)+'</div>'+zh:'<div style="font-size:28px">'+esc(w.t)+'</div>')+'</div><div class="fhint">แตะเพื่อพลิก</div></div>'+
    '<div class="fside fback"><div class="ftag">'+esc(w.pos)+'</div><div class="fhead">'+zh+'<div class="py">'+esc(w.p)+'</div><div style="font-size:20px">'+esc(w.t)+'</div></div><div class="fex">'+
-   w.s.map(function(x){return '<div class="sent"><div class="zh">'+esc(x[0])+' <button class="spk" data-say="'+esc(x[0])+'">🔊</button></div><div class="p">'+esc(x[1])+'</div><div>'+esc(x[2])+'</div></div>'}).join('')+'</div></div></div></div>' }
+   sentsHTML(w)+'</div></div></div></div>' }
 function flash(v){
   if(!FL.list){ var base=FL.custom||srcList(FL.src); FL.list=FL.rand?shuffle(base):base.slice(); FL.i=0 }
   var L=FL.list, w=L[FL.i];
@@ -1123,7 +1123,7 @@ function dict(v){ var go=function(){
   DC.src==='talk'?loadTalk(go):go() }
 // ---------- อ่านเรื่องน่ารู้ (แบบ Todaii) ----------
 var NW={lv:null,tp:'',cur:null,py:true,th:false,pi:0,play:false,rep:false};
-function ldJs(f,cb){ var s=document.createElement('script'); s.src=DATA_BASE+f+'?v=3'; s.onload=cb; s.onerror=cb; document.head.appendChild(s) }
+function ldJs(f,cb){ var s=document.createElement('script'); s.src=DATA_BASE+f+'?v=4'; s.onload=cb; s.onerror=cb; document.head.appendChild(s) }
 function loadNews(lv,cb){ var go=function(){ (window.HSK_NB&&HSK_NB[lv])?cb():ldJs('news'+lv+'.js',cb) }; window.HSK_NEWSMETA?go():ldJs('news.js',go) }
 function nArt(id){ return HSK_NB[Math.floor(id/1000)].a[id%1000] }
 function nRead(){ try{ return JSON.parse(LS.getItem('hsk_nread'))||[] }catch(e){ return [] } }
@@ -1133,7 +1133,7 @@ function news(v){ if(NW.lv===null) NW.lv=level; loadNews(NW.cur===null?NW.lv:Mat
 function newsList(v){ if(!window.HSK_NB||!HSK_NB[NW.lv]) return loadNews(NW.lv,function(){ newsList(v) }); var A=HSK_NB[NW.lv].a, M=HSK_NEWSMETA, RD=nRead(), tps=M.tp;
   var L=A.map(function(a,i){return [a,NW.lv*1000+i]}).filter(function(x){return !NW.tp||x[0].tp===NW.tp});
   v.innerHTML='<div class="card"><b>📰 อ่านเรื่องน่ารู้</b> <span class="muted">บทความสั้นแยกตามระดับ · มีพินอินบนตัวอักษร เสียงอ่าน และแตะคำเพื่อดูความหมาย</span>'+
-   '<div class="seg" style="margin-top:8px">'+[1,2,3,4,5,6].map(function(l){ var n=M.n[l-1]; return '<button class="btn'+(NW.lv===l?' on':'')+'" data-lv="'+l+'">HSK '+l+' ('+n+')</button>'}).join('')+'</div>'+
+   '<div class="seg" style="margin-top:8px">'+[1,2,3,4,5,6,7].map(function(l){ var n=M.n[l-1]; return '<button class="btn'+(NW.lv===l?' on':'')+'" data-lv="'+l+'">HSK '+(l===7?'7–9':l)+' ('+n+')</button>'}).join('')+'</div>'+
    '<div class="row" style="margin-top:6px"><span class="muted">หัวข้อ:</span><select id="ntp"><option value="">ทั้งหมด</option>'+tps.map(function(t){return '<option'+(t===NW.tp?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div></div>'+
    '<div class="card nw" style="padding:0">'+(L.length?L.map(function(x){ var a=x[0]; return '<button class="ncard" data-ni="'+x[1]+'"><div class="nt">'+nRuby(a.t).replace(/ class="tk" data-k="\d+"/g,'')+'</div><div class="muted">'+esc(a.th)+'</div><div class="muted" style="font-size:12px;margin-top:4px">「'+esc(a.tp)+'」 · '+a.p.length+' ย่อหน้า'+(RD.indexOf(x[1])>=0?' · <span style="color:var(--red)">✓ อ่านแล้ว</span>':'')+'</div></button>'}).join(''):'<p class="center muted" style="padding:20px">ยังไม่มีบทความในหัวข้อนี้</p>')+'</div>';
   $('ntp').onchange=function(){ NW.tp=this.value; newsList(v) };
@@ -1141,7 +1141,7 @@ function newsList(v){ if(!window.HSK_NB||!HSK_NB[NW.lv]) return loadNews(NW.lv,f
 function nLook(h){ var N=(window.HSK_NB&&HSK_NB[NW.cur===null?NW.lv:Math.floor(NW.cur/1000)]||{}).d||{}; if(N[h]) return {p:N[h][0],t:N[h][1],lv:N[h][2]}; var r=null; Object.keys(window.HSK_DATA||{}).forEach(function(l){ if(r) return; (HSK_DATA[l]||[]).forEach(function(w){ if(!r&&w[0]===h) r={p:w[1],t:w[2],lv:l} }) }); return r }
 function newsRead(v){ var a=nArt(NW.cur); a.lv=Math.floor(NW.cur/1000); var RD=nRead();
   if(RD.indexOf(NW.cur)<0){ RD.push(NW.cur); LS.setItem('hsk_nread',JSON.stringify(RD)) }
-  v.innerHTML='<div class="card nw'+(NW.py?'':' nopy')+'"><div class="row" style="justify-content:space-between"><button class="btn" data-lback="1">← รายการบทความ</button><span class="muted">HSK '+a.lv+' · 「'+esc(a.tp)+'」</span></div>'+
+  v.innerHTML='<div class="card nw'+(NW.py?'':' nopy')+'"><div class="row" style="justify-content:space-between"><button class="btn" data-lback="1">← รายการบทความ</button><span class="muted">HSK '+(a.lv===7?'7–9':a.lv)+' · 「'+esc(a.tp)+'」</span></div>'+
    '<h2 style="font-size:24px;line-height:2.2;margin:10px 0 0" data-pp="-1">'+nRuby(a.t)+'</h2><div class="muted" style="margin-bottom:10px">'+esc(a.th)+'</div>'+
    a.p.map(function(p,i){ return '<div class="np'+(NW.play&&NW.pi===i?' now':'')+'" id="np'+i+'" data-pp="'+i+'">'+nRuby(p[0])+'</div>'+(NW.th?'<div class="nth">'+esc(p[1])+'</div>':'') }).join('')+
    '<p class="muted center" style="font-size:13px">แตะคำเพื่อดูความหมาย · แตะ ▶ ข้างล่างเพื่อฟังทั้งบท</p>'+
@@ -1156,7 +1156,7 @@ function newsRead(v){ var a=nArt(NW.cur); a.lv=Math.floor(NW.cur/1000); var RD=n
     if(tk){ var pp=+tk.closest('[data-pp]').dataset.pp, T=pp<0?a.t:a.p[pp][0], t=T[+tk.dataset.k], L=nLook(t[0]);
       document.querySelectorAll('#hskapp .tk.sel').forEach(function(x){x.classList.remove('sel')}); tk.classList.add('sel'); speak(t[0]);
       var sv=tyGet('saved').indexOf(t[0])>=0, inLv=words.some(function(w){return w.h===t[0]});
-      $('npop').innerHTML='<div class="npop"><div class="row" style="justify-content:space-between"><span class="zh" style="font-size:28px">'+esc(t[0])+'</span><button class="ib" data-cl="1">✕</button></div><div class="muted">'+esc(L?L.p:t[1])+'</div><div style="margin:6px 0">'+(L?esc(L.t)+' <span class="muted">(HSK '+L.lv+')</span>':(t[0].length>1&&t[0].split('').some(function(c){return nLook(c)})?t[0].split('').map(function(c){var x=nLook(c); return x?'<div><b class="zh">'+esc(c)+'</b> <span class="muted">'+esc(x.p)+'</span> '+esc(x.t)+'</div>':''}).join(''):'<span class="muted">ยังไม่มีในคลังคำศัพท์ HSK — ดูความหมายจากคำแปลของย่อหน้า</span>'))+'</div><div class="row"><button class="btn" data-say="'+esc(t[0])+'">🔊 ฟัง</button>'+(inLv?'<button class="btn'+(sv?' on':'')+'" data-nsv="'+esc(t[0])+'">'+(sv?'♥ บันทึกแล้ว':'♡ บันทึกคำนี้')+'</button>':'')+'</div></div>'; return }
+      $('npop').innerHTML='<div class="npop"><div class="row" style="justify-content:space-between"><span class="zh" style="font-size:28px">'+esc(t[0])+'</span><button class="ib" data-cl="1">✕</button></div><div class="muted">'+esc(L?L.p:t[1])+'</div><div style="margin:6px 0">'+(L?esc(L.t)+' <span class="muted">(HSK '+(L.lv==7?'7–9':L.lv)+')</span>':(t[0].length>1&&t[0].split('').some(function(c){return nLook(c)})?t[0].split('').map(function(c){var x=nLook(c); return x?'<div><b class="zh">'+esc(c)+'</b> <span class="muted">'+esc(x.p)+'</span> '+esc(x.t)+'</div>':''}).join(''):'<span class="muted">ยังไม่มีในคลังคำศัพท์ HSK — ดูความหมายจากคำแปลของย่อหน้า</span>'))+'</div><div class="row"><button class="btn" data-say="'+esc(t[0])+'">🔊 ฟัง</button>'+(inLv?'<button class="btn'+(sv?' on':'')+'" data-nsv="'+esc(t[0])+'">'+(sv?'♥ บันทึกแล้ว':'♡ บันทึกคำนี้')+'</button>':'')+'</div></div>'; return }
     if(!b) return; var d=b.dataset;
     if(d.cl){ $('npop').innerHTML=''; return }
     if(d.say) return speak(d.say);
@@ -1197,7 +1197,7 @@ function settings(v){
 
 // ---------- ภาษาคำแปล + การใช้งาน / รากคำ / รากอักษร ----------
 var LANG=LS.getItem('hsk_lang')==='en'?'en':'th', EN={}, XS={tp:'biz',root:'',rad:''};
-function loadIdx(cb,fail){ if(window.HSK_IDX) return cb(); var s=document.createElement('script'); s.src=DATA_BASE+'idx.js?v=4';
+function loadIdx(cb,fail){ if(window.HSK_IDX) return cb(); var s=document.createElement('script'); s.src=DATA_BASE+'idx.js?v=12';
   s.onload=function(){ HSK_IDX.forEach(function(x){ EN[x[0]]=x[3] }); cb() }; s.onerror=function(){ if(fail) return fail(); alert('โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง') }; document.body.appendChild(s) }
 function applyLang(L){ L.forEach(function(w){ if(w.th===undefined) w.th=w.t; w.t=LANG==='en'&&EN[w.h]?EN[w.h]:w.th }) }
 function langBar(){ [].forEach.call($('hsk-lang').children,function(b){ b.classList.toggle('on',b.dataset.l===LANG) }) }
@@ -1214,13 +1214,32 @@ function xCard(w){ var lv=w.lv||level, name=lv===7?'7–9':lv, r=rootOf(w.h), R=
     (rd&&rd!==r&&'一丨丶丿乙亅'.indexOf(rd)<0?'<span class="bs">部首 · <b>'+rd+'</b> '+esc(HSK_RAD[rd]||'')+'</span>':'')+
     '<div class="cfoot">'+(R?'<button class="rbtn" data-root="'+r+'"><b>'+r+'</b> '+esc(LANG==='en'&&R[2]?R[2]:R[1])+'</button>':'')+
     '<span class="tps">'+topicsOf(w.h).slice(0,2).map(function(t){return '<span title="'+esc(t[2])+'">'+t[1]+'</span>'}).join('')+'</span><button class="hrt'+(sv?' in':'')+'" data-add="1" aria-label="บันทึกคำ">'+(sv?'♥':'♡')+'</button></div><div class="xex" hidden></div></div>' }
+// ประโยคและเกร็ดเพิ่มเติมรายคำ: คำ:{s:[[จีน,พินอิน,ไทย],...], n:'เกร็ด'} แสดงตอนกด + และในหน้ารายละเอียดคำ
+var XNOTE={
+ '白天':{s:[['我白天上班，晚上学中文。','Wǒ báitiān shàngbān, wǎnshang xué Zhōngwén.','กลางวันฉันทำงาน ตอนค่ำเรียนภาษาจีน'],['你白天都在干嘛？','Nǐ báitiān dōu zài gàn má?','ตอนกลางวันเธอทำอะไรบ้าง'],['白天太热了，晚上再出去吧。','Báitiān tài rè le, wǎnshang zài chūqù ba.','กลางวันร้อนเกิน ค่อยออกไปตอนเย็นเถอะ'],['他白天睡觉，半夜不睡。','Tā báitiān shuìjiào, bànyè bú shuì.','เขานอนตอนกลางวัน กลางดึกไม่ยอมนอน']],
+  n:'白天 คือกลางวันทั้งช่วง ส่วน 中午 (zhōngwǔ) คือตอนเที่ยง'},
+ '半夜':{s:[['你怎么半夜还不睡？','Nǐ zěnme bànyè hái bú shuì?','ทำไมดึกดื่นแล้วยังไม่นอน'],['我昨天半夜饿醒了。','Wǒ zuótiān bànyè è xǐng le.','เมื่อคืนฉันหิวจนตื่นกลางดึก'],['大半夜的，你给我发什么消息？','Dà bànyè de, nǐ gěi wǒ fā shénme xiāoxi?','ดึกป่านนี้แล้ว ส่งข้อความอะไรมาเนี่ย'],['他半夜才回家。','Tā bànyè cái huí jiā.','เขาเพิ่งกลับบ้านเอาตอนดึกดื่น']],
+  n:'大半夜的 (dà bànyè de) คนจีนใช้บ่อยเวลาบ่นว่า "ดึกป่านนี้แล้วยัง..."'},
+ '变成':{s:[['你怎么变成这样了？','Nǐ zěnme biànchéng zhèyàng le?','ทำไมเธอกลายเป็นแบบนี้ไปได้'],['我们从网友变成了男女朋友。','Wǒmen cóng wǎngyǒu biànchéng le nánnǚ péngyou.','เราจากเพื่อนในเน็ตกลายมาเป็นแฟนกัน'],['天气突然变成这么冷。','Tiānqì tūrán biànchéng zhème lěng.','อยู่ ๆ อากาศก็กลายเป็นหนาวขนาดนี้'],['再吃就要变成小胖子了！','Zài chī jiù yào biànchéng xiǎo pàngzi le!','กินอีกเดี๋ยวก็กลายเป็นหมูอ้วนหรอก']],
+  n:'ประโยค 3 คนจีนมักพูดสั้น ๆ ว่า 天气突然变冷了 (Tiānqì tūrán biàn lěng le) คือถ้าตามด้วยคำคุณศัพท์ ใช้ 变 ตัวเดียวจะเป็นธรรมชาติกว่า'},
+ '报名':{s:[['你报名了吗？','Nǐ bàomíng le ma?','เธอสมัครหรือยัง'],['我报了一个中文班。','Wǒ bào le yí ge Zhōngwén bān.','ฉันลงเรียนคอร์สภาษาจีนไปคอร์สหนึ่ง'],['报名什么时候截止？','Bàomíng shénme shíhou jiézhǐ?','ปิดรับสมัครเมื่อไหร่'],['要不要一起报名？','Yào bu yào yìqǐ bàomíng?','สมัครด้วยกันไหม']],
+  n:'ถ้ามีสิ่งที่สมัครตามหลัง มักพูดแค่ 报 เช่น 报班 (bào bān) "ลงคอร์สเรียน" ส่วน 报名 ใช้กับกิจกรรม การแข่งขัน หรือการสอบ ถ้าสมัครงานจะใช้ 应聘 (yìngpìn)'}
+};
+function sentsHTML(w){ var has={}, X=XNOTE[w.h], N=(window.HSK_NOTES||{})[w.h]||[], h='';
+  function one(s){ if(has[s[0]]) return ''; has[s[0]]=1; return '<div class="sent"><div class="zh">'+esc(s[0])+' <button class="spk" data-say="'+esc(s[0])+'" aria-label="ฟังประโยค">🔊</button></div><div class="p">'+esc(s[1])+'</div><div>'+esc(s[2])+'</div></div>' }
+  function tip(n){ return n?'<div class="rnote" style="margin:8px 0;line-height:1.6">💡 <b>เกร็ด:</b> '+esc(n)+'</div>':'' }
+  function head(t){ return '<div class="nhead">'+t+'</div>' }
+  if(X) h+=X.s.map(one).join('')+(N.length?tip(X.n):'');
+  if(N.length>1){ h+=N.map(function(g){ return head('<b>'+esc(g.p)+'</b> '+esc(g.t))+g.s.map(one).join('')+tip(g.n) }).join(''); var r=w.s.map(one).join(''); return h+(r?head('ประโยคอื่น ๆ')+r:'') }
+  N.forEach(function(g){ h+=g.s.map(one).join('') });
+  return h+w.s.map(one).join('')+(N.length?tip(N[0].n):X?tip(X.n):'') }
 function cardClick(e){ var t=e.target.closest('button'), c=e.target.closest('.xc'); 
   if(t&&t.dataset.say){ speak(t.dataset.say); return true }
   if(!c) return false;
   var x={h:c.dataset.w,lv:+c.dataset.lv};
   if(t&&t.dataset.add){ var on=!tyHas('saved',x); tyToggleW('saved',x,on); t.classList.toggle('in',on); t.textContent=on?'♥':'♡'; return true }
   if(t&&t.dataset.ex){ loadLevels([x.lv],function(){ var b=c.querySelector('.xex'), op=b.hidden;
-      if(op&&!b.innerHTML) b.innerHTML=fullWords([x])[0].s.map(function(s){return '<div class="sent"><div class="zh">'+esc(s[0])+' <button class="spk" data-say="'+esc(s[0])+'" aria-label="ฟังประโยค">🔊</button></div><div class="p">'+esc(s[1])+'</div><div>'+esc(s[2])+'</div></div>'}).join('');
+      if(op&&!b.innerHTML) b.innerHTML=sentsHTML(fullWords([x])[0]);
       b.hidden=!op; c.classList.toggle('open',op); t.textContent=op?'−':'+'; t.classList.toggle('in',op); t.setAttribute('aria-expanded',op) }); return true }
   if(t||e.target.closest('.xex')) return false;
   loadLevels([x.lv],function(){ detail(fullWords([x])[0]) }); return true }
@@ -1231,7 +1250,7 @@ function xCards(L){ var h='', lv=0, cnt={};
   return h+(lv?'</div>':'<p class="muted">ไม่พบคำ</p>') }
 function loadLevels(lvs,cb){ var n=0, keep=level; if(!lvs.length) return cb();
   lvs.forEach(function(l){ window.HSK_DATA=window.HSK_DATA||{}; if(HSK_DATA[l]) return ++n===lvs.length&&cb();
-    var s=document.createElement('script'); s.src=DATA_BASE+'hsk'+l+'.js'; s.onload=function(){ if(++n===lvs.length) cb() }; s.onerror=function(){ alert('โหลดคำศัพท์ไม่สำเร็จ') }; document.body.appendChild(s) }) }
+    ldHsk(l,function(){ if(++n===lvs.length) cb() },function(){ alert('โหลดคำศัพท์ไม่สำเร็จ') }) }) }
 function fullWords(L){ var by={}; return L.map(function(x){ var l=x.lv; if(!by[l]){ by[l]={}; HSK_DATA[l].forEach(function(a){ by[l][a[0]]=a }) }
   var w=obj(by[l][x.h]); w.lv=l; return w }).map(function(w){ applyLang([w]); return w }) }
 function makeDeck(L,name){ var lvs=[]; L.forEach(function(w){ if(lvs.indexOf(w.lv)<0) lvs.push(w.lv) });
