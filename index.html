@@ -317,6 +317,9 @@ html,body{background:#F6F5F2}
 #hskapp .glist i{font-style:normal;font-size:26px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--ambersoft)}
 #hskapp .glist b{display:block;font-size:17px}
 #hskapp .glist small{color:var(--mute);font-size:13px}
+#hskapp .glist .gw{position:relative}
+#hskapp .glist .gw button:first-child{padding-right:72px}
+#hskapp .glist .gx{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:46px;height:46px;padding:0;justify-content:center;font-size:20px;border-radius:14px}
 #hskapp .glist .n{margin-left:auto;color:var(--terra);font-weight:700;white-space:nowrap}
 #hskapp .gt{font-size:22px;color:var(--mt);margin:4px 0 12px;font-weight:700}
 /* ===== โหมดมืด ===== */
@@ -769,20 +772,22 @@ function poolWords(){ var SV=tyGet('saved'), WR=tyGet('wrong');
     return pool==='all'||(pool==='saved'?SV.indexOf(w.h)>=0:pool==='wrong'?WR.indexOf(w.h)>=0:pool==='weak'?(s==='forgot'||isDue(w)):s!=='new') });
   return P;
 }
+function gRow(at,ic,t,sub){ return '<button '+at+'><i>'+ic+'</i><span><b>'+t+'</b><small>'+sub+'</small></span></button>' }
 function games(v){
   var P=poolWords();
   v.innerHTML='<div class="card"><div class="row"><span class="muted">เล่นกับคำ:</span><select id="pool">'+
    [['all','ทุกคำ'],['saved','♡ คำที่บันทึก ('+tyGet('saved').length+')'],['wrong','🔁 คำผิด ('+tyGet('wrong').length+')'],['weak','เฉพาะคำที่ลืม / ถึงรอบ'],['seen','คำที่เคยเรียนแล้ว']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pool?' selected':'')+'>'+o[1]+'</option>'}).join('')+
    '</select><span class="muted">('+P.length+' คำ)</span></div><p class="muted" style="margin:8px 0 0">ตอบผิดในเกม → คำนั้นถูกนับว่า "ลืม" และกลับมาให้ทวนเร็วขึ้น</p></div>'+
-   '<div class="glist" style="margin-bottom:12px"><button data-hw="1"><i>🕹️</i><span><b>เกมด่านคำศัพท์</b><small>ดูภาพ ลากใส่คำ เติมตัวที่หาย ใช่หรือไม่ใช่ เล่นเป็นด่านสั้นๆ</small></span></button></div>'+
-   '<div class="grid">'+
-   '<div class="card"><b>🧩 จับคู่</b><p class="muted">จับคู่คำจีนกับความหมายไทย ครั้งละ 10 คู่ · เลือกคำที่ยังไม่เคยเล่นก่อน</p>'+mProg(P)+'<button class="btn pri" data-gm="match">เล่น</button> <button class="btn" data-ml="1">📋 ดูคำที่เล่นแล้ว/ยังไม่เล่น</button></div>'+
-   '<div class="card"><b>✏️ เติมคำในช่องว่าง</b><p class="muted">เลือกคำที่หายไปจากประโยค</p><button class="btn pri" data-gm="fill">เล่น</button></div>'+
-   '<div class="card"><b>🎯 เลือกความหมาย</b><p class="muted">5 ช้อยส์ สลับได้ จีน→ไทย / ไทย→จีน</p><button class="btn pri" data-gm="zh2th">จีน→ไทย</button> <button class="btn pri" data-gm="th2zh">ไทย→จีน</button></div>'+
-   '<div class="card"><b>🎧 ฟังเสียง</b><p class="muted">ฟังแล้วเลือกคำที่ได้ยิน (5 ช้อยส์)</p><button class="btn pri" data-gm="listen">เล่น</button></div>'+
-   '<div class="card"><b>⌨️ พิมพ์คำศัพท์</b><p class="muted">ดูคำแล้วพิมพ์คำตอบ ฝึกจำตัวอักษรและพินอิน</p><button class="btn pri" data-gt="1">เล่น</button></div></div>';
+   '<div class="glist">'+
+   gRow('data-hw="1"','🕹️','เกมด่านคำศัพท์','ดูภาพ ลากใส่คำ เติมตัวที่หาย ใช่หรือไม่ใช่ เล่นเป็นด่านสั้นๆ')+
+   '<div class="gw">'+gRow('data-gm="match"','🧩','จับคู่','จับคู่คำจีนกับความหมายไทย · เล่นแล้ว '+(P.length-mLeft())+' / '+P.length+' คำ')+'<button class="gx" data-ml="1" aria-label="ดูคำที่เล่นแล้ว/ยังไม่เล่น" title="ดูคำที่เล่นแล้ว/ยังไม่เล่น">📋</button></div>'+
+   gRow('data-gm="fill"','✏️','เติมคำในช่องว่าง','เลือกคำที่หายไปจากประโยค')+
+   gRow('data-gm="zh2th"','🎯','เลือกความหมาย จีน→ไทย','เห็นคำจีน เลือกความหมายไทย (5 ช้อยส์)')+
+   gRow('data-gm="th2zh"','🀄','เลือกความหมาย ไทย→จีน','เห็นความหมายไทย เลือกคำจีน (5 ช้อยส์)')+
+   gRow('data-gm="listen"','🎧','ฟังเสียง','ฟังแล้วเลือกคำที่ได้ยิน (5 ช้อยส์)')+
+   gRow('data-gt="1"','⌨️','พิมพ์คำศัพท์','ดูคำแล้วพิมพ์คำตอบ ฝึกจำตัวอักษรและ<nobr>พินอิน</nobr>')+'</div>';
   $('pool').onchange=function(){ pool=this.value; games(v) };
-  v.onclick=function(e){ var d=e.target.dataset; if(e.target.closest('[data-hw]')){ HW.L=null; tab='hw'; return render() } if(d.gm) launch(d.gm); if(d.ml) mList(v); if(d.gt){ var ts=pool==='saved'||pool==='wrong'?pool:'all'; if(TY.src!==ts){ TY.src=ts; TY.list=null } tab='typing'; render() } };
+  v.onclick=function(e){ var B=e.target.closest('button'); if(!B) return; var d=B.dataset; if(d.hw){ HW.L=null; tab='hw'; return render() } if(d.gm) launch(d.gm); if(d.ml) mList(v); if(d.gt){ var ts=pool==='saved'||pool==='wrong'?pool:'all'; if(TY.src!==ts){ TY.src=ts; TY.list=null } tab='typing'; render() } };
 }
 function mGet(){ try{ return JSON.parse(LS.getItem('hsk_mplayed_'+level))||[] }catch(e){ return [] } }
 function mProg(P){ var M=mGet(), n=P.filter(function(w){return M.indexOf(w.h)>=0}).length, pc=P.length?Math.round(n*100/P.length):0;
